@@ -402,7 +402,7 @@
   const textState = new WeakMap();
   const attrState = new WeakMap();
   const watchedAttrs = ["aria-label", "title", "alt"];
-  let locale = "zh-Hans";
+  let locale = "en";
 
   function localized(source) {
     if (locale === "en") return source;
@@ -475,7 +475,7 @@
     if (select) select.value = next;
     scan(document.body);
     if (persist) {
-      try { localStorage.setItem("magpie-papers.language", next); } catch (_) {}
+      try { localStorage.setItem("magpie-papers.language.v2", next); } catch (_) {}
     }
     window.dispatchEvent(new CustomEvent("magpie-language-change", { detail: { locale: next } }));
   }
@@ -483,8 +483,8 @@
   const select = document.getElementById("languageSelect");
   if (select) select.addEventListener("change", () => setLanguage(select.value));
   let saved = "";
-  try { saved = localStorage.getItem("magpie-papers.language") || ""; } catch (_) {}
-  const initial = valid.includes(saved) ? saved : "zh-Hans";
+  try { saved = localStorage.getItem("magpie-papers.language.v2") || ""; } catch (_) {}
+  const initial = valid.includes(saved) ? saved : "en";
   setLanguage(initial, false);
 
   const observer = new MutationObserver(records => {
