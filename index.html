@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1d0d10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>The Magpie Papers · CHEN JINGYI — An Interactive Dossier</title>
 <link rel="stylesheet" href="src/dossier.css">
 <link rel="stylesheet" href="src/dossier-detail.css">
@@ -21,11 +24,14 @@
   </a>
   <span class="topbar-note">AN INTERACTIVE DOSSIER · CHEN JINGYI</span>
   <nav class="topbar-nav">
-    <select id="languageSelect" class="chip lang-select" aria-label="Select language" title="Select language">
-      <option value="zh-Hans">简体中文</option>
-      <option value="zh-Hant">繁體中文</option>
-      <option value="en">English</option>
-    </select>
+    <div class="language-control">
+      <span class="language-label" aria-hidden="true">LANGUAGE / 語言</span>
+      <select id="languageSelect" class="lang-select" aria-label="Select language" title="Select language">
+        <option value="zh-Hans">简体中文</option>
+        <option value="zh-Hant">繁體中文</option>
+        <option value="en">English</option>
+      </select>
+    </div>
     <button id="soundBtn" class="chip" aria-pressed="false" title="Ambient score">
       <span class="chip-glyph" aria-hidden="true">♪</span><span id="soundLabel">SCORE</span>
     </button>
