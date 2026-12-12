@@ -793,7 +793,7 @@ body[data-locale^="zh"] .dl-bar-mark,
 body[data-locale^="zh"] .dl-kicker,
 body[data-locale^="zh"] .dl-demo-label,
 body[data-locale^="zh"] .dl-caption{
-  font-family:"Courier New","Noto Sans SC","Noto Sans TC","Microsoft YaHei",sans-serif;
+  font-family:var(--mono);
   letter-spacing:.06em;
 }
 body[data-locale="zh-Hans"] .lang-select option{
