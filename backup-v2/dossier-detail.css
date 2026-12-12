@@ -1,0 +1,329 @@
+/* ============================================================
+   THE MAGPIE PAPERS · detail pages, transitions & plates
+   Loaded AFTER dossier.css so it can override the cover only.
+   ============================================================ */
+
+/* ---------- 00 · cover plate (the reference image's mood) ---------- */
+.cover{
+  background-color:#1d0d10;
+  background-image:
+    linear-gradient(90deg,rgba(24,10,13,.90) 0%,rgba(24,10,13,.62) 34%,rgba(24,10,13,.12) 66%,rgba(24,10,13,.42) 100%),
+    url("../assets/plate-stage.png");
+  background-size:cover;
+  background-position:center 38%;
+}
+.cover .curtain{opacity:.28}
+.cover .spotlights{opacity:.22}
+
+/* ---------- archive photo pinned into a chapter head ---------- */
+.chapter-head{position:relative}
+.archive-photo{
+  position:absolute;right:0;top:-10px;z-index:4;
+  width:clamp(150px,17vw,226px);margin:0;padding:9px 9px 27px;
+  background:#fbf6ea;border:1px solid rgba(34,27,24,.26);
+  box-shadow:0 10px 26px rgba(20,10,6,.24);
+  transform:rotate(2.2deg);cursor:pointer;
+  transition:transform .42s cubic-bezier(.16,1,.3,1),box-shadow .42s ease;
+}
+.archive-photo:hover{
+  transform:rotate(0deg) translateY(-7px) scale(1.045);
+  box-shadow:0 20px 38px rgba(20,10,6,.36);
+}
+.archive-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;filter:contrast(1.03)}
+.archive-photo figcaption{
+  position:absolute;left:0;right:0;bottom:8px;text-align:center;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--ink-soft);
+}
+.archive-photo::before{
+  content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  width:15px;height:15px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#c8535f,#7c1622 62%,#4d0c14);
+  box-shadow:0 3px 5px rgba(0,0,0,.4);
+}
+.dark .archive-photo{background:#f0e5d0;border-color:rgba(243,236,221,.4)}
+.archive-photo.still{cursor:default}
+.archive-photo.still:hover{transform:rotate(2.2deg);box-shadow:0 10px 26px rgba(20,10,6,.24)}
+
+/* ---------- explicit "open exhibit" affordance ---------- */
+.open-exhibit{
+  display:inline-flex;align-items:center;gap:9px;margin-top:20px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;
+  color:var(--red);text-decoration:none;
+  border-bottom:1px solid rgba(142,31,47,.5);padding-bottom:5px;
+  transition:gap .3s ease,color .3s ease,border-color .3s ease;
+}
+.open-exhibit:hover{gap:16px;color:var(--red-bright);border-color:var(--red-bright)}
+.dark .open-exhibit{color:#d8a03c;border-color:rgba(216,160,60,.6)}
+.dark .open-exhibit:hover{color:#f0c86a;border-color:#f0c86a}
+
+/* ---------- L0 "pull-back" settle on chapter navigation ---------- */
+.chapter.settling .chapter-head,.chapter.settling .duo{
+  animation:chapterSettle .95s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes chapterSettle{
+  from{opacity:.4;transform:scale(1.055) translateY(-10px)}
+  to{opacity:1;transform:none}
+}
+
+/* things that can be clicked into a detail page */
+[data-exhibit]{cursor:zoom-in}
+[data-exhibit]:focus-visible{outline:3px solid var(--red-bright);outline-offset:5px}
+
+/* ---------- diagonal shutter (from the film's 0.42s wipe) ---------- */
+.shutter{position:fixed;inset:0;z-index:190;pointer-events:none;overflow:hidden}
+.shutter::before{
+  content:"";position:absolute;inset:-25% -30%;
+  background:#15090b;
+  box-shadow:4px 0 0 rgba(232,200,138,.55);
+  transform:translateX(-118%) skewX(-10deg);
+}
+.shutter.sweep::before{animation:shutterWipe .95s cubic-bezier(.72,0,.28,1) forwards}
+@keyframes shutterWipe{
+  0%{transform:translateX(-118%) skewX(-10deg)}
+  47%{transform:translateX(0) skewX(-10deg)}
+  53%{transform:translateX(0) skewX(-10deg)}
+  100%{transform:translateX(118%) skewX(-10deg)}
+}
+
+/* ---------- shared-element "push in" ghost (FLIP) ---------- */
+.flip-ghost{
+  position:fixed;z-index:185;pointer-events:none;border-radius:5px;
+  background-color:#2a1116;background-image:var(--ghost-plate);
+  background-size:cover;background-position:center;
+  box-shadow:0 22px 70px rgba(0,0,0,.6);
+  transition:left .62s cubic-bezier(.7,0,.2,1),top .62s cubic-bezier(.7,0,.2,1),
+             width .62s cubic-bezier(.7,0,.2,1),height .62s cubic-bezier(.7,0,.2,1),
+             border-radius .62s ease,opacity .5s ease .18s;
+}
+
+/* ============================================================
+   L1 · EXHIBIT DETAIL PAGE
+   ============================================================ */
+.detail-root{position:fixed;inset:0;z-index:150;visibility:hidden;pointer-events:none}
+.detail-root.open{visibility:visible;pointer-events:auto}
+body.detail-open{overflow:hidden}
+
+.detail-page{
+  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  background:#1d0d10;color:var(--cream);
+  opacity:0;transform:scale(1.18) translateY(-14px);
+  transition:opacity .9s ease,transform .95s cubic-bezier(.16,1,.3,1);
+}
+.detail-page.settled{opacity:1;transform:none}
+.detail-root.leaving .detail-page{
+  opacity:0;transform:scale(1.055);
+  transition:opacity .48s ease,transform .6s cubic-bezier(.5,0,.8,.4);
+}
+
+/* right-hand illustration; left 40% stays as quiet negative space */
+.dl-plate{
+  position:absolute;top:0;right:0;bottom:0;width:66%;
+  background-size:cover;background-position:center;opacity:.92;
+}
+.dl-plate::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,#1d0d10 0%,rgba(29,13,16,.72) 16%,rgba(29,13,16,.10) 52%,transparent 78%),
+    linear-gradient(0deg,rgba(29,13,16,.72) 0%,transparent 32%,rgba(29,13,16,.28) 100%);
+}
+
+/* sticky bar */
+.dl-bar{
+  position:sticky;top:0;z-index:6;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px clamp(20px,4vw,48px);
+  background:rgba(24,10,13,.88);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(243,236,221,.16);
+}
+.dl-bar button,.dl-bar a{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;
+  color:rgba(243,236,221,.8);text-decoration:none;
+  background:none;border:1px solid rgba(243,236,221,.28);
+  padding:9px 15px;border-radius:999px;cursor:pointer;
+  transition:background .3s ease,border-color .3s ease,color .3s ease;
+}
+.dl-bar button:hover,.dl-bar a:hover{background:var(--red);border-color:var(--red);color:var(--cream)}
+.dl-bar-group{display:flex;gap:8px;flex-wrap:wrap}
+.dl-bar-mark{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:rgba(243,236,221,.4)}
+
+.dl-wrap{
+  position:relative;z-index:2;
+  max-width:1180px;margin:0 auto;min-height:calc(100% - 60px);
+  padding:clamp(50px,8vh,90px) clamp(24px,6vw,80px) 120px;
+}
+.dl-kicker{
+  font-family:var(--mono);font-size:11px;letter-spacing:.3em;
+  color:#d8a03c;margin:0 0 18px;
+}
+.dl-title{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(38px,5vw,66px);line-height:1.05;
+  margin:0 0 16px;max-width:500px;letter-spacing:.01em;
+}
+.dl-sub{
+  font-style:italic;font-size:clamp(16px,1.5vw,19px);line-height:1.6;
+  color:rgba(243,236,221,.76);margin:0 0 26px;max-width:430px;
+}
+.dl-rule{width:70px;height:2px;background:var(--red-bright);margin:0 0 26px}
+.dl-notes{max-width:440px;list-style:none;margin:0;padding:0}
+.dl-notes li{
+  position:relative;padding-left:22px;margin:0 0 12px;
+  font-size:15.5px;line-height:1.62;color:rgba(243,236,221,.86);
+}
+.dl-notes li::before{content:"—";position:absolute;left:0;color:#d8a03c;font-family:var(--mono)}
+.dl-notes li b{color:#e8c88a;font-weight:700}
+.dl-notes li i{color:rgba(243,236,221,.6)}
+.dl-meta{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  color:rgba(243,236,221,.5);margin:22px 0 0;padding-top:14px;
+  border-top:1px dashed rgba(243,236,221,.24);max-width:440px;
+}
+.dl-facts{display:flex;gap:clamp(22px,4vw,52px);flex-wrap:wrap;margin:34px 0 0;max-width:520px}
+.dl-facts b{
+  display:block;font-family:var(--serif);font-size:clamp(28px,3vw,40px);
+  color:#e8c88a;line-height:1;
+}
+.dl-facts span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:rgba(243,236,221,.5);margin-top:8px;text-transform:uppercase}
+
+/* the playable exhibit, enlarged */
+.dl-demo{margin-top:44px;max-width:520px}
+.dl-demo-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+  color:rgba(243,236,221,.5);margin:0 0 14px;
+}
+.dl-demo .filmstrip-viewport{background:rgba(0,0,0,.22);border:1px solid rgba(243,236,221,.14)}
+.dl-demo .receipt-stage{padding-bottom:0}
+.dl-demo .postcards{gap:16px}
+.dl-demo .postcard{min-height:190px}
+.dl-demo .pc-inner{min-height:190px}
+
+.dl-caption{
+  position:absolute;right:clamp(24px,5vw,70px);bottom:34px;z-index:3;
+  font-family:var(--mono);font-size:10px;letter-spacing:.26em;
+  color:rgba(243,236,221,.55);text-align:right;
+}
+
+/* staggered text entry, echoing the film's layered reveals */
+.dl-rise{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .75s ease var(--d,0s),transform .75s cubic-bezier(.16,1,.3,1) var(--d,0s);
+}
+.detail-page.settled .dl-rise{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .archive-photo{display:none}
+  .dl-plate{width:100%;opacity:.30}
+  .dl-plate::after{background:linear-gradient(90deg,rgba(29,13,16,.95),rgba(29,13,16,.72))}
+  .dl-caption{position:static;text-align:left;margin-top:50px}
+}
+@media (max-width:680px){
+  .dl-wrap{padding-top:36px}
+  .dl-title{max-width:none}
+  .dl-bar-mark{display:none}
+  .dl-facts{gap:20px}
+  .dl-demo .postcards{grid-template-columns:1fr}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .detail-page{opacity:1;transform:none;transition:none}
+  .dl-rise,.chapter.settling .chapter-head,.chapter.settling .duo{opacity:1;transform:none;animation:none;transition:none}
+  .shutter.sweep::before{animation:none;display:none}
+  .flip-ghost{display:none}
+}
+
+/* ============================================================
+   CHAPTER PLATES — one full-width crimson engraving per exhibit.
+   Left 40% stays calm negative space for the number & caption,
+   mirroring the reference still's composition.
+   ============================================================ */
+.chapter-plate{
+  position:relative;
+  max-width:1180px;width:100%;
+  height:clamp(168px,21vh,238px);
+  margin:0 auto clamp(26px,3.4vh,40px);
+  overflow:hidden;
+  background:#1d0d10;
+  border:1px solid rgba(34,27,24,.3);
+  box-shadow:0 0 0 7px rgba(250,245,232,.92),0 16px 34px rgba(20,10,6,.28);
+  cursor:default;
+  transition:box-shadow .5s ease;
+}
+.chapter-plate img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center 42%;
+  filter:contrast(1.05) saturate(.95);
+  transform:scale(1.14);
+  transition:transform 1.6s cubic-bezier(.16,1,.3,1),filter .6s ease;
+}
+.chapter-plate.in img{transform:scale(1)}
+.plate-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(24,10,13,.93) 0%,rgba(24,10,13,.70) 25%,rgba(24,10,13,.06) 57%,rgba(24,10,13,.26) 100%),
+    linear-gradient(0deg,rgba(24,10,13,.6) 0%,transparent 46%);
+}
+.plate-no{
+  position:absolute;left:clamp(22px,3.2vw,46px);top:50%;transform:translateY(-60%);
+  font-family:var(--serif);font-weight:700;line-height:1;
+  font-size:clamp(72px,9vw,124px);letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1.6px rgba(243,236,221,.62);
+  pointer-events:none;user-select:none;
+}
+.plate-cap{
+  position:absolute;left:clamp(24px,3.4vw,48px);bottom:clamp(15px,2.3vh,25px);
+  font-family:var(--mono);font-size:10px;line-height:1.5;letter-spacing:.22em;
+  color:rgba(243,236,221,.86);pointer-events:none;
+  padding-top:10px;border-top:1px solid rgba(243,236,221,.34);
+  min-width:min(44%,400px);
+}
+.plate-tag{
+  position:absolute;right:clamp(16px,2.4vw,34px);top:clamp(14px,2.2vh,24px);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;
+  color:rgba(243,236,221,.8);
+  border:1px solid rgba(243,236,221,.36);padding:6px 10px;
+  background:rgba(24,10,13,.38);pointer-events:none;
+}
+.plate-open{
+  position:absolute;right:clamp(16px,2.4vw,34px);bottom:clamp(15px,2.3vh,25px);
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  color:#f3ecdd;opacity:0;transform:translateY(8px);
+  transition:opacity .45s ease,transform .45s ease;pointer-events:none;
+}
+.chapter-plate[data-exhibit]{cursor:pointer}
+.chapter-plate[data-exhibit] .plate-open{opacity:.72;transform:none}
+.chapter-plate[data-exhibit]:hover .plate-open{opacity:1}
+.chapter-plate[data-exhibit]:hover img{filter:contrast(1.1) saturate(1.06) brightness(1.08)}
+.chapter-plate[data-exhibit]:hover{
+  box-shadow:0 0 0 7px rgba(250,245,232,.98),0 22px 46px rgba(20,10,6,.38);
+}
+.chapter-plate[data-exhibit]:focus-visible{outline:2px solid var(--red);outline-offset:12px}
+
+/* the film's "close-up settles back to 1x" entrance, per plate */
+.chapter-plate[data-reveal]{
+  opacity:0;transform:translateY(28px) scale(1.1);
+  transition:opacity 1s ease,transform 1.45s cubic-bezier(.16,1,.3,1),box-shadow .5s ease;
+}
+.chapter-plate[data-reveal].in{opacity:1;transform:none}
+
+.dark .chapter-plate{border-color:rgba(243,236,221,.4)}
+
+@media (max-width:1080px){
+  .chapter-plate{height:clamp(140px,18vh,190px)}
+  .plate-no{font-size:clamp(58px,8vw,92px)}
+  .plate-tag{display:none}
+}
+@media (max-width:680px){
+  .chapter-plate{
+    height:clamp(124px,17vh,160px);
+    box-shadow:0 0 0 4px rgba(250,245,232,.9),0 10px 22px rgba(20,10,6,.3);
+  }
+  .plate-no{font-size:56px;left:16px}
+  .plate-cap{font-size:8.5px;letter-spacing:.16em;left:16px;bottom:12px;min-width:60%}
+  .plate-open{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .chapter-plate[data-reveal]{opacity:1;transform:none;transition:none}
+  .chapter-plate img{transform:none;transition:none}
+}
