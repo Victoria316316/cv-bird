@@ -27,7 +27,7 @@ window.DOSSIER_PAGES = {
   film: {
     plate: 'bg-storyboard.jpg',
     caption: 'PLATE I — THE STORYBOARD DESK',
-    eyebrow: 'EXHIBIT 01 · EDUCATION',
+    eyebrow: '02 Education',
     title: 'The Film-School Years',
     subtitle: 'Four years of drawing, editing and storytelling — and a master’s still in progress.',
     org: 'Lingnan University · Guangdong Neusoft University',
@@ -50,20 +50,18 @@ window.DOSSIER_PAGES = {
   receipt: {
     plate: 'bg-catcafe.jpg',
     caption: 'PLATE IV — AFTER CLOSING TIME',
-    eyebrow: 'EXHIBIT 04 · SOCIAL ENTERPRISE',
+    eyebrow: '05 Entrepreneurship',
     title: 'Receipts from Cat Island Café',
     subtitle: 'A student-run café where every yuan of profit leaves the till for animal rescue.',
     org: 'Cat Island Café · Campus Creative Space',
     date: '2024 — 2026',
     notes: [
-      'Founded and operated a student-run campus cat café, drawing <b>600+ regular visitors</b> and stable monthly revenue.',
-      'Managed daily operations and organised <b>8+ events</b>; every yuan of profit goes to animal rescue and adoption projects.',
-      'Promoted animal-welfare ideas to the student body and built a <b>pet-friendly community</b>.'
+      "I founded Cat Island Café, designed its brand identity and developed around 12 drinks.",
+      "I managed the supply chain and daily operations, from sourcing ingredients to serving customers.",
+      "I ran eight community groups with about 600 members in total. One themed event drew more than 200 people."
     ],
     facts: [
-      { n: '600+', l: 'Regular visitors' },
-      { n: '8+', l: 'Events hosted' },
-      { n: '100%', l: 'Profit to rescue' }
+      { n: '≈12', l: 'Drinks' }, { n: '≈600', l: 'Group members' }, { n: '200+', l: 'Event attendance' }
     ],
     demo: 'receipt'
   },
@@ -72,7 +70,7 @@ window.DOSSIER_PAGES = {
   postcard: {
     plate: 'bg-arcade.jpg',
     caption: 'PLATE VII — THE ARCADE AT DUSK',
-    eyebrow: 'EXHIBIT 07 · CITY & CULTURE',
+    eyebrow: 'CITY & CULTURE',
     title: 'A Map of Foshan',
     subtitle: 'Two talent-district launches, a CityWalk campaign, and a city worth writing home about.',
     org: 'Foshan Talent Service District Launch Events',

@@ -17,7 +17,7 @@ const FRAMES = [
 ];
 
 const LEDGER = [
-  { no: "NO.001", what: "ENQUIRIES — answered overseas denim enquiries across <b>20+ clients</b>", amt: "20+ CLIENTS", hot: false },
+  { no: "NO.001", what: "ENQUIRIES — handled apparel enquiries from <b>20+ clients</b>", amt: "20+ CLIENTS", hot: false },
   { no: "NO.002", what: "QUOTATIONS — prepared <b>English quotations</b>, compared prices", amt: "EN / CIF", hot: false },
   { no: "NO.003", what: "DOCUMENTS — compiled and checked order files", amt: "30+ ORDERS", hot: true },
   { no: "NO.004", what: "QUALITY — followed up product quality with the factory", amt: "QC PASS", hot: false },
@@ -153,7 +153,7 @@ if (netLines && netNodes) {
     const q = pts[(i + 1) % pts.length];
     netLines.appendChild(el("line", { class: "spoke", x1: p.x, y1: p.y, x2: q.x, y2: q.y }));
   });
-  const makeNode = (x, y, r, label, hub) => {
+  const makeNode = (x, y, r, label, hub, index) => {
     const g = el("g", { class: "node" + (hub ? " hub" : "") });
     g.appendChild(el("circle", { class: "core", cx: x, cy: y, r: r }));
     const ring = el("circle", { cx: x, cy: y, r: r + 7, fill: "none", stroke: "rgba(34,27,24,.3)", "stroke-width": 1.5 });
@@ -161,15 +161,15 @@ if (netLines && netNodes) {
     const t = el("text", { x, y: y + r + 22 });
     t.textContent = label;
     g.appendChild(t);
-    if (hub) {
+    {
       const inner = el("text", { x, y: y + 5, "text-anchor": "middle", "font-size": 11, "letter-spacing": .12, fill: "#f3ecdd", "font-family": "Courier New, monospace" });
-      inner.textContent = "C.J.Y.";
+      inner.textContent = hub ? "C.J.Y." : String(index + 1).padStart(2, "0");
       g.appendChild(inner);
     }
     return g;
   };
   netNodes.appendChild(makeNode(NET.hub.x, NET.hub.y, NET.hub.r, NET.hub.label, true));
-  pts.forEach((p, i) => netNodes.appendChild(makeNode(p.x, p.y, NET.nodeR, NET.nodes[i].label, false)));
+  pts.forEach((p, i) => netNodes.appendChild(makeNode(p.x, p.y, NET.nodeR, NET.nodes[i].label, false, i)));
   $$(".node:not(.hub)", netNodes).forEach((node, i) => {
     node.addEventListener("pointerenter", () => node.classList.add("lit"));
     node.addEventListener("pointerleave", () => node.classList.remove("lit"));
@@ -234,16 +234,16 @@ if (drawer) {
 /* ================= build: side rail ================= */
 
 const rail = $("#rail");
-const chapters = $$(".chapter[data-rail]");
+const chapters = $$(".chapter");
 if (rail && chapters.length) {
-  rail.innerHTML = chapters.map(c => `
+  rail.innerHTML = chapters.filter(c => c.dataset.rail).map(c => `
     <a href="#${c.id}" data-target="${c.id}"><i aria-hidden="true"></i><span>${c.dataset.rail}</span></a>`).join("");
   const links = Object.fromEntries($$("a", rail).map(a => [a.dataset.target, a]));
   const spy = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (en.isIntersecting) {
         $$("a", rail).forEach(a => a.classList.remove("active"));
-        const a = links[en.target.id];
+        const a = links[en.target.dataset.parent || en.target.id];
         if (a) a.classList.add("active");
       }
     });
@@ -266,6 +266,27 @@ $$("[data-reveal], .ledger, .network-zone").forEach(elm => {
     elm.setAttribute("data-reveal", "");
   }
   reveal.observe(elm);
+});
+
+/* The cover remains scrollable even without the opening sequence. */
+const release = $(".release");
+const about = $("#about");
+const cover = $("#prologue");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+release.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (cover.classList.contains("opening")) return;
+  const start = scrollY;
+  function unfold() {
+    if (Math.abs(scrollY - start) > 12) return;
+    about.focus({preventScroll:true});
+    about.scrollIntoView({behavior:reducedMotion.matches ? "instant" : "smooth"});
+  }
+  if (reducedMotion.matches) return unfold();
+  cover.classList.add("opening");
+  setTimeout(unfold, 850);
+  setTimeout(() => cover.classList.remove("opening"), 1850);
 });
 
 /* ================= topbar ================= */

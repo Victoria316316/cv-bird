@@ -141,49 +141,6 @@
 body::-webkit-scrollbar-track{background:#1d0d10}
 body::-webkit-scrollbar-thumb{background:var(--red);border:2px solid #1d0d10}
 
-/* ---------- camera: click-to-pull-back ---------- */
-.chapter:not(.cover) .chapter-head,
-.chapter:not(.cover) .duo,
-.chapter:not(.cover) .drawer,
-.chapter:not(.cover) .mail-stage,
-.chapter:not(.cover) .colophon{
-  transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s ease,filter .9s ease;
-  transform-origin:left center;
-}
-.chapter.pulled .chapter-head,
-.chapter.pulled .duo,
-.chapter.pulled .drawer,
-.chapter.pulled .mail-stage,
-.chapter.pulled .colophon{
-  transform:scale(.82);
-  opacity:.48;
-  filter:blur(.5px);
-}
-.chapter.pulled::before{
-  transform:scale(1.26) !important;
-  filter:brightness(1.2) saturate(1.08);
-}
-.chapter.cam-flash::after{
-  animation:camSweep .72s cubic-bezier(.3,0,.2,1);
-}
-@keyframes camSweep{
-  0%{background:linear-gradient(115deg,transparent 38%,rgba(8,3,5,.72) 50%,transparent 62%);transform:translateX(-100%)}
-  100%{background:linear-gradient(115deg,transparent 38%,rgba(8,3,5,.72) 50%,transparent 62%);transform:translateX(100%)}
-}
-
-.cam-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  margin:18px 0 0 14px;padding:6px 13px;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
-  color:rgba(243,236,221,.78);
-  background:rgba(243,236,221,.07);
-  border:1px solid rgba(243,236,221,.32);border-radius:999px;
-  cursor:pointer;transition:all .3s ease;vertical-align:middle;
-}
-.cam-btn:hover,.cam-btn[aria-pressed="true"]{
-  background:#8e1f2f;border-color:#c8535f;color:#fff;
-}
-
 /* ---------- camera: click-to-push-in (FLIP zoom) ---------- */
 .zoom-target{position:relative}
 .zoom-handle{
@@ -256,13 +213,152 @@ body.zoom-open{overflow:hidden}
       linear-gradient(90deg,rgba(15,6,8,.94) 0%,rgba(18,7,9,.84) 60%,rgba(20,8,10,.6) 100%),
       var(--bg);
   }
-  .cam-btn{margin-left:0;display:flex}
 }
 @media (prefers-reduced-motion:reduce){
   .chapter:not(.cover)::before{transform:none}
-  .chapter.pulled .chapter-head,.chapter.pulled .duo,
-  .chapter.pulled .drawer,.chapter.pulled .mail-stage,
-  .chapter.pulled .colophon{transform:none;opacity:1;filter:none}
-  .chapter.cam-flash::after{animation:none}
   .zoom-clone,.zoom-overlay{transition:none}
 }
+
+/* Portfolio sections */
+#exhibit-visual{--bg:url("../assets/bg-storyboard.jpg")}
+.chapter:not(.cover) .chapter-head h2{font-size:clamp(31px,4.6vw,68px);line-height:1.13;text-wrap:balance}
+.feature{
+  padding:clamp(18px,2.4vw,32px);margin:16px 0;text-align:left;
+  background:rgba(30,11,15,.76);border:1px solid rgba(232,180,92,.34);
+  color:var(--cream);min-width:0
+}
+.feature h3,.feature strong{color:#f0bf6c;line-height:1.35}
+.feature h3{font-size:clamp(21px,2vw,29px);margin:0}
+.feature p{margin:.7em 0}
+.feature p,.chapter:not(.cover) .dossier li,.dl-notes li{
+  font:normal clamp(16px,1.2vw,19px)/1.65 Georgia,"Songti SC","Microsoft YaHei",serif;
+  overflow-wrap:anywhere
+}
+:lang(zh) :is(.feature p,.dossier li,.dl-notes li,.cover-profile-text){
+  font-family:"PingFang SC","Microsoft YaHei","Microsoft JhengHei",sans-serif;line-height:1.85
+}
+.chapter:not(.cover) .duo>*{min-width:0}
+.rail a{width:14px;white-space:nowrap}
+.rail a span{pointer-events:none;background:#291117e6;padding:4px;color:#f0bf6c;letter-spacing:.06em}
+@media(max-width:700px){
+  .chapter:not(.cover) .duo{grid-template-columns:minmax(0,1fr)}
+  .chapter:not(.cover) .chapter-head h2{overflow-wrap:anywhere}
+  .chapter:not(.cover) .dossier{padding:20px}
+  .feature{margin:10px 0}
+}
+
+/* Gilt edges and roller connect the cover to the continuous dossier. */
+main{position:relative;--edge:clamp(8px,2.5vw,42px)}
+main::after{
+  content:"";position:absolute;inset:0 var(--edge);pointer-events:none;z-index:4;
+  border-inline:1px solid #dca64c55;box-shadow:inset 4px 0 #19090c42,inset -4px 0 #19090c42
+}
+#prologue{padding:90px 5vw 52px}
+#prologue .curtain{width:9vw;transition:transform 1s ease-in-out}
+#prologue .cover-inner{width:100%;max-width:none}
+#prologue .cover-title{
+  font:normal min(11vw,16vh,174px)/1.08 var(--serif);
+  letter-spacing:-.035em;white-space:nowrap;margin:3vh auto 12px;
+  text-shadow:0 2px #713325,0 10px 32px #18030588
+}
+.signature{
+  display:flex;align-items:center;justify-content:center;gap:1em;
+  margin:0 auto 3vh;color:#f2c27d;font:clamp(22px,2.5vw,40px)/1.4 "Songti SC",SimSun,serif;
+  letter-spacing:.42em;text-indent:.42em
+}
+.signature::before,.signature::after{content:"";height:1px;width:9vw;background:#e6b06288}
+.release{
+  display:inline-flex;align-items:center;flex-direction:column;margin-top:1vh;
+  text-decoration:none;color:#ffda9c;font:12px/1.6 var(--mono);
+  text-transform:uppercase;letter-spacing:.15em;padding:0 12px
+}
+.release:focus-visible{outline:2px solid #f7ce89}
+.release i{font:24px Georgia;animation:dip 1.6s infinite}
+.release .cover-bird{width:clamp(116px,17vh,184px);overflow:visible;filter:drop-shadow(0 3px 9px #310309)}
+.flight-wing{transform-origin:132px 70px;transition:transform .35s}
+.release:is(:hover,:focus-visible) .flight-wing{transform:rotate(22deg)}
+.opening .flight-wing{animation:wingbeat .32s ease-in-out infinite alternate}
+@keyframes wingbeat{from{transform:rotate(-23deg) scaleY(.5)}to{transform:rotate(64deg)}}
+.opening .cover-bird{animation:depart 1.18s ease-in forwards}
+@keyframes depart{
+  12%{transform:translate(-6px,5px) rotate(4deg)}
+  44%{transform:translate(9vw,-15vh) rotate(-18deg)}
+  72%{transform:translate(31vw,-28vh) rotate(-5deg) scale(.78)}
+  100%{transform:translate(65vw,-65vh) rotate(-24deg) scale(.35)}
+}
+#prologue.opening .left{transform:translateX(-100%)}
+#prologue.opening .right{transform:translateX(100%)}
+.opening .release :is(span,i){opacity:0}
+.roller{
+  position:absolute;inset:auto .6vw 0;height:26px;z-index:5;border-radius:6px;
+  background:linear-gradient(90deg,#321909 0%,#efc882 1%,#854819 2%,transparent 3% 97%,#854819 98%,#efc882 99%,#321909),
+    linear-gradient(#2b0d08,#9b5222 20%,#e7b870 32%,#88411e 55%,#361307 86%,#120808);
+  box-shadow:0 -6px 24px #100305aa
+}
+.opening .roller{animation:turnRoll .48s linear infinite}
+@keyframes turnRoll{50%{filter:brightness(1.35);transform:scaleY(.84)}}
+#about{
+  --bg:radial-gradient(ellipse at 70% 50%,#74212a,#240c11);
+  justify-content:center;text-align:center
+}
+#about .cover-profile{margin:0 auto;padding:4vh 0;border-block:1px solid #e6b06266}
+#about h2{font:normal clamp(30px,4vw,58px)/1.2 var(--serif);letter-spacing:.04em}
+#about .cover-profile-text{font-size:clamp(17px,1.65vw,23px);text-wrap:pretty}
+#about .cover-foot{max-width:720px;margin:4vh auto 0;color:#d9b589;line-height:2}
+@media(max-width:650px){
+  #prologue .cover-title{white-space:normal;font-size:19vw;max-width:5em;line-height:.96}
+  #prologue .cover-sub{max-width:80%;margin-inline:auto;text-wrap:balance}
+  #prologue .cover-sub br{display:none}
+  #prologue .kicker{font-size:10px;letter-spacing:.16em}
+  .release{font-size:11px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  .release i{animation:none}
+  .release .flight-wing{transition:none}
+}
+
+/* Leadership spread */
+#exhibit5{justify-content:center;padding-block:96px 64px}
+#exhibit5 :is(.chapter-head,.duo){width:100%;max-width:1160px;margin-inline:auto}
+#exhibit5 .chapter-head{margin-bottom:26px;position:relative}
+#exhibit5 h2{font-size:clamp(29px,4.2vw,60px);text-wrap:balance}
+#exhibit5 .lede{font-style:normal;letter-spacing:.06em;margin:0}
+#exhibit5 .duo{grid-template-columns:1.12fr 1fr;align-items:center;gap:4vw}
+#exhibit5 .dossier{order:-1;margin:0;padding:clamp(20px,2.2vw,34px);transform:none}
+#exhibit5 .dossier li{line-height:1.55;margin-block:12px}
+#exhibit5 .network-zone{background:radial-gradient(ellipse,#45151aeb,#17090dd9);border:1px solid #dbac6359;padding:10px}
+.network-zone .net-svg .spoke{stroke:#d8a76d;stroke-width:1.3}
+#exhibit5 .node circle{stroke:#dcad6c88}
+#exhibit5 .node circle.core{fill:#42171b;stroke:#d6a363}
+#exhibit5 .node:is(.hub,:hover,.lit) circle.core{fill:#852638}
+#exhibit5 .node text{font-size:15px;letter-spacing:.025em;paint-order:stroke;stroke:#260e12;stroke-width:4px;fill:#ffefd6}
+#exhibit5 .node text:last-child{font-size:18px;fill:#ffd28b;stroke:none}
+@media(max-width:900px){
+  #exhibit5 .duo{grid-template-columns:minmax(0,1fr);gap:22px}
+  #exhibit5 .network-zone{width:min(100%,460px);margin:auto}
+}
+
+/* Chinese typography for the denim ledger */
+#exhibit2:lang(zh){
+  --ledger-font:"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;
+}
+#exhibit2:lang(zh-Hant){
+  --ledger-font:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;
+}
+#exhibit2:lang(zh) :is(.chapter-head,.ledger-zone,.dossier),
+#exhibit2:lang(zh) :is(.chapter-head,.ledger-zone,.dossier) *{
+  font-family:var(--ledger-font);
+  font-style:normal;
+  letter-spacing:.02em;
+}
+#exhibit2:lang(zh) .chapter-head h2{
+  font-size:clamp(32px,4vw,50px);
+  font-weight:600;
+  line-height:1.25;
+}
+#exhibit2:lang(zh) .chapter-head .lede{
+  font-size:clamp(16px,1.45vw,20px);
+  line-height:1.8;
+  text-wrap:pretty;
+}
+#exhibit2:lang(zh) .chapter-head .kicker{letter-spacing:.12em}

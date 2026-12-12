@@ -4,10 +4,7 @@
    1. Scroll-driven dolly-in: every chapter plate settles from
       1.16x close-up back to 1x as it enters the viewport, with a
       small vertical parallax. Mirrors src/film.js camera language.
-   2. PULL BACK / PUSH IN button on every chapter: content recedes
-      to .82x while the plate pushes to 1.26x, with a diagonal
-      shutter sweep. Click again to settle back.
-   3. Push-in handles (the little ⤢ on each exhibit): FLIP the
+   2. Push-in handles (the little ⤢ on each exhibit): FLIP the
       exhibit to the centre of the screen, darkening everything
       else. Click the backdrop, CLOSE, or ESC to pull back.
    ============================================================ */
@@ -37,20 +34,7 @@
   window.addEventListener('resize', onScroll);
   camera();
 
-  /* ---------- 2. PULL BACK / PUSH IN buttons ---------- */
-  chapters.forEach(ch => {
-    const head = ch.querySelector('.chapter-head');
-    if (!head) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'cam-btn';
-    btn.dataset.cam = 'pull';
-    btn.setAttribute('aria-pressed', 'false');
-    btn.innerHTML = '<span aria-hidden="true">◁</span> PULL BACK';
-    head.appendChild(btn);
-  });
-
-  /* ---------- 3. push-in handles on each exhibit ---------- */
+  /* ---------- 2. push-in handles on each exhibit ---------- */
   const ZOOM_TARGETS = [
     '.filmstrip-zone', '.ledger-zone', '.sheet-wrap', '.receipt-stage',
     '.network-zone', '.pinboard', '.map-zone', '.drawer', '.lang-line', '.env-scene'
@@ -131,23 +115,6 @@
   /* ---------- click routing ---------- */
   document.addEventListener('click', e => {
     const hit = sel => (e.target && e.target.closest) ? e.target.closest(sel) : null;
-
-    const pull = hit('[data-cam="pull"]');
-    if (pull) {
-      const ch = pull.closest('.chapter');
-      const on = ch.classList.toggle('pulled');
-      pull.setAttribute('aria-pressed', String(on));
-      pull.innerHTML = on
-        ? '<span aria-hidden="true">▷</span> PUSH IN'
-        : '<span aria-hidden="true">◁</span> PULL BACK';
-      if (!reduced) {
-        ch.classList.remove('cam-flash');
-        void ch.offsetWidth;
-        ch.classList.add('cam-flash');
-        setTimeout(() => ch.classList.remove('cam-flash'), 780);
-      }
-      return;
-    }
 
     const handle = hit('.zoom-handle');
     if (handle) {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,7 +24,7 @@
     <select id="languageSelect" class="chip lang-select" aria-label="Select language" title="Select language">
       <option value="zh-Hans">简体中文</option>
       <option value="zh-Hant">繁體中文</option>
-      <option value="en">English</option>
+      <option value="en" selected>English</option>
     </select>
     <button id="soundBtn" class="chip" aria-pressed="false" title="Ambient score">
       <span class="chip-glyph" aria-hidden="true">♪</span><span id="soundLabel">SCORE</span>
@@ -37,34 +37,44 @@
 <main>
 
 <!-- ============ 00 · PROLOGUE ============ -->
-<section class="chapter dark cover" id="prologue" data-rail="OPENING">
+<section class="chapter dark cover" id="prologue" data-parent="about">
   <div class="curtain left" aria-hidden="true"></div>
   <div class="curtain right" aria-hidden="true"></div>
   <div class="spotlights" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cover-inner zoom" data-reveal>
     <p class="kicker light">CASE FILE Nº 316 — PERSONAL DOSSIER</p>
-    <h1 class="cover-title">THE MAGPIE<br>PAPERS</h1>
-    <svg class="cover-bird" viewBox="0 0 220 120" aria-hidden="true">
+    <h1 class="cover-title">CHEN JINGYI</h1>
+    <p class="signature">陈靖怡</p>
+    <p class="cover-sub">Art, technology &amp; business — from animation <br>to brands, communities and city stages.</p>
+    <a class="release" href="#about">
+    <svg class="cover-bird" viewBox="0 0 180 116" aria-hidden="true">
       <path d="M8 96 C40 92 66 84 92 70 C104 64 112 56 118 48 C122 42 130 38 138 38 C146 38 152 40 156 44 L172 42 L158 50 C160 58 154 66 144 68 C136 84 118 94 96 98 C68 103 36 102 8 96 Z" fill="#f3ecdd"/>
       <path d="M156 44 L172 42 L160 47 Z" fill="#a43243"/>
       <circle cx="147" cy="44" r="2.6" fill="#1d0d10"/>
       <path d="M60 92 C96 88 128 78 150 60 M74 96 C110 92 138 82 158 66 M52 96 C90 94 124 86 148 72" stroke="#a43243" stroke-width="1.6" fill="none" opacity=".75"/>
+      <g class="flight-wing">
+        <path d="M133 70Q117 48 92 55Q66 64 39 52Q52 68 71 70L53 69Q72 82 89 80L74 84Q110 93 133 70Z" fill="#f6e8cb" stroke="#862c32"/>
+        <path d="M67 64Q95 75 119 68M79 74Q100 79 117 73" fill="none" stroke="#b67847"/>
+      </g>
     </svg>
-    <p class="cover-sub">Art, technology &amp; business — from animation<br>to brands, communities and city stages.</p>
-    <p class="cover-name">CHEN JINGYI <span>· 陈靖怡</span></p>
-    <a class="scroll-cue" href="#exhibit1"><span>OPEN THE DOSSIER</span><i aria-hidden="true">▾</i></a>
+    <span>Click the magpie to open</span>
+    <i aria-hidden="true">⌄</i>
+    </a>
   </div>
+  <div class="roller" aria-hidden="true"></div>
+</section>
+
+<section class="chapter dark" id="about" data-rail="01 About Me" tabindex="-1">
   <div class="cover-profile" data-reveal>
-    <p class="kicker light">PROLOGUE — A SUMMARY FOR THE RECORD</p>
+    <h2 class="kicker light">01 About Me</h2>
     <p class="cover-profile-text">Chen Jingyi trained as an animator, then took that eye for story into brand campaigns, international trade and social enterprise. She has run a music-festival vendor floor, founded a cat café that funds animal rescue, and led a five-department student union. She is now reading for an MSc in Arts Technology &amp; Business at Lingnan University — looking for the place where art, technology and business meet.</p>
   </div>
   <p class="cover-foot">MSC ARTS TECHNOLOGY &amp; BUSINESS, LINGNAN UNIVERSITY · NOW READING · 2026</p>
 </section>
 
-<!-- ============ 01 · EDUCATION · FILM STRIP ============ -->
-<section class="chapter paper" id="exhibit1" data-rail="EDUCATION">
+<section class="chapter paper" id="exhibit1" data-rail="02 Education">
   <div class="chapter-head zoom" data-reveal>
-    <p class="kicker">EXHIBIT 01 · EDUCATION</p>
+    <p class="kicker">02 Education</p>
     <h2>The Film-School Years</h2>
     <p class="lede">A reel, not a line. <em>Drag the strip</em> — every frame is a year of training.</p>
     <a class="open-exhibit" href="#/exhibit/film" data-exhibit="film" data-mode="pull">OPEN EXHIBIT ↗</a>
@@ -74,7 +84,7 @@
     <span class="plate-shade" aria-hidden="true"></span>
     <span class="plate-no" aria-hidden="true">01</span>
     <span class="plate-cap">PLATE I · THE PROJECTION ROOM</span>
-    <span class="plate-tag">EXHIBIT 01 / EDUCATION</span>
+    <span class="plate-tag">02 Education</span>
     <span class="plate-open" aria-hidden="true">CLICK TO ENTER ↗</span>
   </figure>
   <div class="duo">
@@ -97,64 +107,37 @@
   <span class="watermark" aria-hidden="true">01</span>
 </section>
 
-<!-- ============ 02 · INTERNATIONAL BUSINESS · ORDER BOOK ============ -->
-<section class="chapter paper tinted" id="exhibit2" data-rail="BUSINESS">
-  <div class="chapter-head zoom" data-reveal>
-    <p class="kicker">EXHIBIT 02 · INTERNATIONAL BUSINESS</p>
-    <h2>A Denim Order Book</h2>
-    <p class="lede">Three months in international trade, <em>kept as a ledger</em>. Run your cursor down the entries.</p>
-  </div>
-  <figure class="chapter-plate" data-reveal>
-    <img src="assets/plate-denim.png" alt="Crimson engraving of a denim trading desk with fabric rolls, an order ledger and a brass lamp">
-    <span class="plate-shade" aria-hidden="true"></span>
-    <span class="plate-no" aria-hidden="true">02</span>
-    <span class="plate-cap">PLATE II · THE TRADING DESK</span>
-    <span class="plate-tag">EXHIBIT 02 / BUSINESS</span>
-  </figure>
-  <div class="duo">
-    <div class="ledger-zone zoom" data-reveal>
-      <div class="ledger">
-        <header class="ledger-head">
-          <div><b>ORDER BOOK — DENIM EXPORTS</b><span>Huizhou Century Sunshine Development Co., Ltd.</span></div>
-          <span class="ledger-season">AUTUMN / WINTER · 2025</span>
-        </header>
-        <div class="ledger-rows" id="ledgerRows"></div>
-        <footer class="ledger-foot"><span>KEPT BY C.J.Y. · TRADE INTERN</span><span>SEPT — DEC 2025</span></footer>
-        <div class="stamp" aria-hidden="true">30+ ORDERS<br>COMPLETED</div>
-      </div>
-      <div class="ledger-side">
-        <p class="side-num"><b>20+</b><span>overseas clients</span></p>
-        <p class="side-num"><b>30+</b><span>orders assisted</span></p>
-        <p class="side-num"><b>EN</b><span>quotations &amp; documents</span></p>
-      </div>
-    </div>
-    <aside class="dossier" data-reveal>
-      <p class="dossier-kicker">DOSSIER NOTES · INTERNATIONAL BUSINESS &amp; MARKETING</p>
-      <ul>
-        <li>Communicated with overseas clients on denim enquiries and orders — engaged with <b>20+ clients</b> and assisted <b>30+ completed orders</b>.</li>
-        <li>Prepared <b>English quotations</b>, compared prices and compiled order documents.</li>
-        <li>Followed up product quality and reported progress to clients promptly, supporting satisfaction and repeat purchases.</li>
-      </ul>
-      <p class="dossier-meta">Huizhou Century Sunshine Development Co., Ltd. · Sept 2025 — Dec 2025</p>
-    </aside>
-  </div>
-  <span class="watermark" aria-hidden="true">02</span>
+<section class="chapter paper" id="exhibit-visual" data-rail="03 Visual Storytelling">
+<div class="chapter-head zoom" data-reveal>
+<p class="kicker">03 Visual Storytelling</p>
+<h2>The Super School Bully System</h2>
+<p class="lede">Documentary · Post-production lead</p>
+</div>
+<div class="duo">
+<article class="feature" data-reveal>
+<h3>Narrative editing</h3>
+<p>I shaped the documentary’s narrative in the edit, selecting and sequencing footage and adjusting the rhythm of each scene.</p>
+</article>
+<article class="feature" data-reveal>
+<h3>Sound, effects &amp; subtitles</h3>
+<p>I timed sound effects to the cut, created visual effects in After Effects and synchronised subtitles with the dialogue.</p>
+</article>
+</div>
 </section>
 
-<!-- ============ 03 · BRAND OPERATIONS · RUN SHEET ============ -->
-<section class="chapter dark stage-dark" id="exhibit3" data-rail="FESTIVAL">
+<section class="chapter dark stage-dark" id="exhibit3" data-rail="04 Brand &amp; Media">
   <div class="spotlights tilt" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="chapter-head light zoom" data-reveal>
-    <p class="kicker light">EXHIBIT 03 · BRAND OPERATIONS</p>
+    <p class="kicker light">04 Brand &amp; Media</p>
     <h2>Before the Music Begins</h2>
-    <p class="lede light">Operations director for the Foshan Galaxy Music Festival. <em>Tick the call-sheet</em> the way a stage manager would.</p>
+    <p class="lede light">At Riyu Yiqi Cultural Media, I ran campus campaigns, produced brand content and coordinated the festival vendor area. <em>Tick the call-sheet</em> the way a stage manager would.</p>
   </div>
   <figure class="chapter-plate" data-reveal>
     <img src="assets/plate-festival.png" alt="Crimson engraving of a music festival vendor zone with striped booths, string lights and a distant stage">
     <span class="plate-shade" aria-hidden="true"></span>
     <span class="plate-no" aria-hidden="true">03</span>
     <span class="plate-cap">PLATE III · THE VENDOR ZONE</span>
-    <span class="plate-tag">EXHIBIT 03 / FESTIVAL</span>
+    <span class="plate-tag">04 Brand &amp; Media</span>
   </figure>
   <div class="duo">
     <div class="sheet-wrap zoom" data-reveal>
@@ -166,7 +149,7 @@
         <div class="sheet-rows" id="sheetRows"></div>
         <footer class="sheet-foot">
           <span>Riyu Yiqi Cultural Media Co., Ltd. · OPERATIONS DIRECTOR</span>
-          <span>JUL — NOV 2023</span>
+          <span>2023.04—2025.09</span>
         </footer>
       </div>
       <div class="sheet-side">
@@ -182,18 +165,60 @@
         <li>Produced <b>30+ Xiaohongshu</b> brand notes, lifting average views and user engagement.</li>
         <li>Ran the vendor zone of the <b>Foshan Galaxy Music Festival</b>, coordinating 90+ volunteers and 30+ vendors.</li>
       </ul>
-      <p class="dossier-meta">Riyu Yiqi Cultural Media Co., Ltd. · Operations Director · Jul 2023 — Nov 2023</p>
+      <p class="dossier-meta">Riyu Yiqi Cultural Media Co., Ltd. · Operations Director · 2023.04—2025.09</p>
     </aside>
   </div>
   <span class="watermark light" aria-hidden="true">03</span>
 </section>
 
-<!-- ============ 04 · SOCIAL ENTERPRISE · RECEIPT ============ -->
-<section class="chapter paper" id="exhibit4" data-rail="CAT ISLAND">
+<section class="chapter paper tinted" id="exhibit2" data-parent="exhibit3">
   <div class="chapter-head zoom" data-reveal>
-    <p class="kicker">EXHIBIT 04 · SOCIAL ENTERPRISE</p>
+    <p class="kicker">INTERNATIONAL BUSINESS</p>
+    <h2>Apparel Export Orders</h2>
+    <p class="lede">During my three-month internship in apparel exports, <em>I helped manage orders</em> from initial enquiries to after-sales support.</p>
+  </div>
+  <figure class="chapter-plate" data-reveal>
+    <img src="assets/plate-denim.png" alt="Crimson engraving of an apparel trading desk with fabric rolls, an order ledger and a brass lamp">
+    <span class="plate-shade" aria-hidden="true"></span>
+    <span class="plate-no" aria-hidden="true">02</span>
+    <span class="plate-cap">PLATE II · THE TRADING DESK</span>
+    <span class="plate-tag">BUSINESS</span>
+  </figure>
+  <div class="duo">
+    <div class="ledger-zone zoom" data-reveal>
+      <div class="ledger">
+        <header class="ledger-head">
+          <div><b>ORDER BOOK — APPAREL EXPORTS</b><span>Huizhou Century Sunshine Development Co., Ltd.</span></div>
+          <span class="ledger-season">AUTUMN / WINTER · 2025</span>
+        </header>
+        <div class="ledger-rows" id="ledgerRows"></div>
+        <footer class="ledger-foot"><span>KEPT BY C.J.Y. · TRADE INTERN</span><span>SEPT — DEC 2025</span></footer>
+        <div class="stamp" aria-hidden="true">30+ ORDERS<br>COMPLETED</div>
+      </div>
+      <div class="ledger-side">
+        <p class="side-num"><b>20+</b><span>overseas clients</span></p>
+        <p class="side-num"><b>30+</b><span>orders assisted</span></p>
+        <p class="side-num"><b>EN</b><span>quotations &amp; documents</span></p>
+      </div>
+    </div>
+    <aside class="dossier" data-reveal>
+      <p class="dossier-kicker">DOSSIER NOTES · INTERNATIONAL BUSINESS &amp; MARKETING</p>
+      <ul>
+        <li>Communicated with overseas clients on apparel enquiries and orders — engaged with <b>20+ clients</b> and assisted <b>30+ completed orders</b>.</li>
+        <li>Prepared <b>English quotations</b>, compared prices and compiled order documents.</li>
+        <li>Followed up product quality and reported progress to clients promptly, supporting satisfaction and repeat purchases.</li>
+      </ul>
+      <p class="dossier-meta">Huizhou Century Sunshine Development Co., Ltd. · Sept 2025 — Dec 2025</p>
+    </aside>
+  </div>
+  <span class="watermark" aria-hidden="true">02</span>
+</section>
+
+<section class="chapter paper" id="exhibit4" data-rail="05 Entrepreneurship">
+  <div class="chapter-head zoom" data-reveal>
+    <p class="kicker">05 Entrepreneurship</p>
     <h2>Receipts from Cat Island Café</h2>
-    <p class="lede">Founder of a student-run campus cat café. <em>Tear off the stub</em> to see what the till was really for.</p>
+    <p class="lede">I founded Cat Island Café, developed around 12 drinks and built eight groups with about 600 members. <em>Tear off the stub</em> to see what the till was really for.</p>
     <a class="open-exhibit" href="#/exhibit/receipt" data-exhibit="receipt" data-mode="pull">OPEN EXHIBIT ↗</a>
   </div>
   <figure class="chapter-plate" data-reveal data-exhibit="receipt" data-mode="push" role="button" tabindex="0" aria-label="Open exhibit: Receipts from Cat Island Café">
@@ -201,7 +226,7 @@
     <span class="plate-shade" aria-hidden="true"></span>
     <span class="plate-no" aria-hidden="true">04</span>
     <span class="plate-cap">PLATE IV · AFTER CLOSING TIME</span>
-    <span class="plate-tag">EXHIBIT 04 / SOCIAL ENTERPRISE</span>
+    <span class="plate-tag">05 Entrepreneurship</span>
     <span class="plate-open" aria-hidden="true">CLICK TO ENTER ↗</span>
   </figure>
   <div class="duo">
@@ -213,10 +238,10 @@
           <span class="rc-dash">* * * *</span>
         </header>
         <div class="rc-lines">
-          <p><span>REGULAR VISITORS</span><i></i><b>600+</b></p>
-          <p><span>EVENTS HOSTED</span><i></i><b>8+</b></p>
-          <p><span>MONTHLY REVENUE</span><i></i><b>STABLE</b></p>
-          <p><span>OPERATED SINCE</span><i></i><b>2024</b></p>
+          <p><span>GROUP MEMBERS</span><i></i><b>≈600</b></p>
+          <p><span>GROUPS</span><i></i><b>8</b></p>
+          <p><span>DRINKS</span><i></i><b>≈12</b></p>
+          <p><span>EVENT ATTENDANCE</span><i></i><b>200+</b></p>
         </div>
         <p class="rc-secret" id="rcSecret">PROFIT TO ANIMAL RESCUE ..... 100%</p>
         <div class="tear-line" id="tearLine"><span>— — — PULL TO TEAR — — —</span></div>
@@ -239,9 +264,9 @@
     <aside class="dossier" data-reveal>
       <p class="dossier-kicker">DOSSIER NOTES · SOCIAL ENTERPRISE</p>
       <ul>
-        <li>Founded and operated a student-run campus cat café, drawing <b>600+ regular visitors</b> and stable monthly revenue.</li>
-        <li>Managed daily operations and organised <b>8+ events</b>; every yuan of profit goes to animal rescue and adoption projects.</li>
-        <li>Promoted animal-welfare ideas to the student body and built a <b>pet-friendly community</b>.</li>
+        <li>I founded Cat Island Café, designed its brand identity and developed around 12 drinks.</li>
+        <li>I managed the supply chain and daily operations, from sourcing ingredients to serving customers.</li>
+        <li>I ran eight community groups with about 600 members in total. One themed event drew more than 200 people.</li>
       </ul>
       <p class="dossier-meta">Cat Island Café · Campus Creative Space · 2024 — 2026</p>
     </aside>
@@ -249,51 +274,11 @@
   <span class="watermark" aria-hidden="true">04</span>
 </section>
 
-<!-- ============ 05 · CAMPUS LEADERSHIP · NETWORK ============ -->
-<section class="chapter paper tinted" id="exhibit5" data-rail="LEADERSHIP">
+<section class="chapter paper" id="exhibit6" data-rail="06 Creative Campaigns">
   <div class="chapter-head zoom" data-reveal>
-    <p class="kicker">EXHIBIT 05 · CAMPUS LEADERSHIP</p>
-    <h2>Connecting Five Departments</h2>
-    <p class="lede">President of the Innovation &amp; Entrepreneurship Union. <em>Touch a node</em> — the whole network answers.</p>
-  </div>
-  <figure class="chapter-plate" data-reveal>
-    <img src="assets/plate-union.png" alt="Crimson engraving of a student union meeting room with an oval table, five chairs and an organisation chart">
-    <span class="plate-shade" aria-hidden="true"></span>
-    <span class="plate-no" aria-hidden="true">05</span>
-    <span class="plate-cap">PLATE V · THE COMMITTEE ROOM</span>
-    <span class="plate-tag">EXHIBIT 05 / LEADERSHIP</span>
-  </figure>
-  <div class="duo">
-    <div class="network-zone zoom" data-reveal>
-      <svg class="net-svg" id="netSvg" viewBox="0 0 640 420" aria-label="Five departments connected to one presidency">
-        <g id="netLines"></g>
-        <g id="netNodes"></g>
-      </svg>
-      <div class="net-panel" id="netPanel">
-        <p class="net-panel-title">ONE UNION, FIVE DEPARTMENTS</p>
-        <p class="net-panel-text">Eight competitions &amp; forums staged. Five school-enterprise collaborations brokered. A communication web reaching 75% of the campus — with 1,000+ participants across the year.</p>
-        <p class="net-panel-tag">INNOVATION &amp; ENTREPRENEURSHIP UNION · PRESIDENT · 2024 — 2025</p>
-      </div>
-    </div>
-    <aside class="dossier" data-reveal>
-      <p class="dossier-kicker">DOSSIER NOTES · CAMPUS LEADERSHIP</p>
-      <ul>
-        <li>Coordinated <b>5 functional departments</b>; planned <b>8</b> innovation &amp; entrepreneurship competitions and forums.</li>
-        <li>Brokered <b>5 school-enterprise collaboration</b> events.</li>
-        <li>Built a communication network covering <b>75% of the student body</b>, providing policy consultation.</li>
-        <li>Events drew <b>1,000+ participants</b> in total.</li>
-      </ul>
-      <p class="dossier-meta">Innovation &amp; Entrepreneurship Union · President · 2024 — 2025</p>
-    </aside>
-  </div>
-  <span class="watermark" aria-hidden="true">05</span>
-</section>
-
-<!-- ============ 06 · COMMUNITY MARKETING · PINBOARD ============ -->
-<section class="chapter paper" id="exhibit6" data-rail="MARKETING">
-  <div class="chapter-head zoom" data-reveal>
-    <p class="kicker">EXHIBIT 06 · COMMUNITY MARKETING</p>
-    <h2>Echoes on Campus</h2>
+    <p class="kicker">06 Creative Campaigns</p>
+    <h2>Creative Campaigns</h2>
+    <article class="feature" data-reveal><h3>Project lead · Advertising design</h3><p>I led the creative planning, translated the campaign idea into a poster design and coordinated team assignments and deadlines.</p><strong>National College Student Advertising Art Competition · Provincial Third Prize</strong></article>
     <p class="lede">Meituan Campus Club brand ambassador. <em>Lift a poster</em> off the board.</p>
   </div>
   <figure class="chapter-plate" data-reveal>
@@ -301,7 +286,7 @@
     <span class="plate-shade" aria-hidden="true"></span>
     <span class="plate-no" aria-hidden="true">06</span>
     <span class="plate-cap">PLATE VI · THE NOTICE BOARD</span>
-    <span class="plate-tag">EXHIBIT 06 / MARKETING</span>
+    <span class="plate-tag">06 Creative Campaigns</span>
   </figure>
   <div class="duo">
     <div class="pinboard zoom" data-reveal>
@@ -337,10 +322,9 @@
   <span class="watermark" aria-hidden="true">06</span>
 </section>
 
-<!-- ============ 07 · CITY & CULTURE · MAP + POSTCARDS ============ -->
-<section class="chapter paper tinted" id="exhibit7" data-rail="CITY">
+<section class="chapter paper tinted" id="exhibit7" data-parent="exhibit6">
   <div class="chapter-head zoom" data-reveal>
-    <p class="kicker">EXHIBIT 07 · CITY &amp; CULTURE</p>
+    <p class="kicker">CITY &amp; CULTURE</p>
     <h2>A Map of Foshan</h2>
     <p class="lede">Youth-entrepreneur representative at two talent-district launches. <em>Click a pin</em>, then turn the postcard over.</p>
     <a class="open-exhibit" href="#/exhibit/postcard" data-exhibit="postcard" data-mode="pull">OPEN EXHIBIT ↗</a>
@@ -350,7 +334,7 @@
     <span class="plate-shade" aria-hidden="true"></span>
     <span class="plate-no" aria-hidden="true">07</span>
     <span class="plate-cap">PLATE VII · THE STREET AT DUSK</span>
-    <span class="plate-tag">EXHIBIT 07 / CITY &amp; CULTURE</span>
+    <span class="plate-tag">CITY &amp; CULTURE</span>
     <span class="plate-open" aria-hidden="true">CLICK TO ENTER ↗</span>
   </figure>
   <div class="duo">
@@ -394,10 +378,44 @@
   <span class="watermark" aria-hidden="true">07</span>
 </section>
 
-<!-- ============ 08 · TOOLKIT · DRAWER ============ -->
-<section class="chapter paper" id="exhibit8" data-rail="TOOLKIT">
+<section class="chapter paper tinted" id="exhibit5" data-rail="07 Leadership">
   <div class="chapter-head zoom" data-reveal>
-    <p class="kicker">EXHIBIT 08 · CREATIVE TOOLKIT</p>
+    <p class="kicker">07 Leadership</p>
+    <h2>Union President</h2>
+    <p class="lede">Innovation &amp; Entrepreneurship Union · 2024 — 2025</p>
+  </div>
+  <figure class="chapter-plate" data-reveal>
+    <img src="assets/plate-union.png" alt="Crimson engraving of a student union meeting room with an oval table, five chairs and an organisation chart">
+    <span class="plate-shade" aria-hidden="true"></span>
+    <span class="plate-no" aria-hidden="true">05</span>
+    <span class="plate-cap">PLATE V · THE COMMITTEE ROOM</span>
+    <span class="plate-tag">07 Leadership</span>
+  </figure>
+  <div class="duo">
+    <div class="network-zone zoom" data-reveal>
+      <svg class="net-svg" id="netSvg" viewBox="90 0 460 412" aria-label="Five departments connected to one presidency">
+        <g id="netLines"></g>
+        <g id="netNodes"></g>
+      </svg>
+
+    </div>
+    <aside class="dossier" data-reveal>
+      <p class="dossier-kicker">DOSSIER NOTES · CAMPUS LEADERSHIP</p>
+      <ul>
+        <li>Coordinated <b>5 functional departments</b>; planned <b>8</b> innovation &amp; entrepreneurship competitions and forums.</li>
+        <li>Brokered <b>5 school-enterprise collaboration</b> events.</li>
+        <li>Built a communication network covering <b>75% of the student body</b>, providing policy consultation.</li>
+        <li>Events drew <b>1,000+ participants</b> in total.</li>
+      </ul>
+
+    </aside>
+  </div>
+  <span class="watermark" aria-hidden="true">05</span>
+</section>
+
+<section class="chapter paper" id="exhibit8" data-rail="08 Toolkit &amp; Awards">
+  <div class="chapter-head zoom" data-reveal>
+    <p class="kicker">08 Toolkit &amp; Awards</p>
     <h2>Tools at Hand</h2>
     <p class="lede">Trained as an animator, fluent as an operator. <em>Pick up a tool</em>.</p>
   </div>
@@ -406,7 +424,7 @@
     <span class="plate-shade" aria-hidden="true"></span>
     <span class="plate-no" aria-hidden="true">08</span>
     <span class="plate-cap">PLATE VIII · THE DRAWING DESK</span>
-    <span class="plate-tag">EXHIBIT 08 / TOOLKIT</span>
+    <span class="plate-tag">08 Toolkit &amp; Awards</span>
   </figure>
   <div class="drawer zoom" data-reveal id="drawer"></div>
   <div class="duo tight">
@@ -418,6 +436,7 @@
     <aside class="dossier" data-reveal>
       <p class="dossier-kicker">DOSSIER NOTES · CREATIVE TOOLKIT</p>
       <ul>
+        <li><b>National College Student Advertising Art Competition · Provincial Third Prize</b></li>
         <li>Design &amp; illustration: <b>Photoshop, Illustrator, Procreate</b>.</li>
         <li>Motion &amp; editing: <b>After Effects, CapCut</b>.</li>
         <li>Languages: Mandarin (native), Cantonese (native), English (IELTS 6.0).</li>
@@ -427,10 +446,9 @@
   <span class="watermark" aria-hidden="true">08</span>
 </section>
 
-<!-- ============ 09 · CORRESPONDENCE · ENVELOPE ============ -->
-<section class="chapter dark night" id="exhibit9" data-rail="CONTACT">
+<section class="chapter dark night" id="exhibit9" data-parent="exhibit8">
   <div class="chapter-head light center zoom" data-reveal>
-    <p class="kicker light">EXHIBIT 09 · CORRESPONDENCE</p>
+    <p class="kicker light">CORRESPONDENCE</p>
     <h2>Write to Me</h2>
     <p class="lede light">On art technology, brand campaigns and community operations — <em>open the envelope</em>.</p>
   </div>
@@ -439,7 +457,7 @@
     <span class="plate-shade" aria-hidden="true"></span>
     <span class="plate-no" aria-hidden="true">09</span>
     <span class="plate-cap">PLATE IX · THE LAST POST</span>
-    <span class="plate-tag">EXHIBIT 09 / CORRESPONDENCE</span>
+    <span class="plate-tag">CORRESPONDENCE</span>
   </figure>
   <div class="mail-stage zoom" data-reveal>
     <div class="env-scene" id="envScene">

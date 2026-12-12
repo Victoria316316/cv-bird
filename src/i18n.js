@@ -5,6 +5,12 @@
   "use strict";
 
   const pairs = [
+    ["Union President", "创新创业联合会会长"],
+    ["Innovation & Entrepreneurship Union · 2024 — 2025", "2024 — 2025"],
+    ["PULL BACK", "拉远镜头"],
+    ["PUSH IN", "推近镜头"],
+    ["Click the magpie to open", "点击喜鹊，展开长卷"],
+    ["陈靖怡", "陈靖怡"],
     ["The Magpie Papers · CHEN JINGYI — An Interactive Dossier", "鹊影手记 · CHEN JINGYI — 交互式个人档案"],
     ["THE MAGPIE PAPERS", "鹊影手记"],
     ["AN INTERACTIVE DOSSIER · CHEN JINGYI", "交互式个人档案 · CHEN JINGYI"],
@@ -27,7 +33,7 @@
     ["EDUCATION", "教育背景"],
     ["BUSINESS", "国际商务"],
     ["FESTIVAL", "音乐节运营"],
-    ["CAT ISLAND", "猫岛咖啡"],
+    ["CAT ISLAND", "猫屿茶馆"],
     ["LEADERSHIP", "校园领导力"],
     ["MARKETING", "社群营销"],
     ["CITY", "城市与文化"],
@@ -56,14 +62,14 @@
     ["Original Animation Design —", "原创动画设计 —"],
 
     ["EXHIBIT 02 · INTERNATIONAL BUSINESS", "展件 02 · 国际商务"],
-    ["A Denim Order Book", "丹宁订单簿"],
-    ["Three months in international trade,", "三个月的国际贸易实习经历，"],
-    ["kept as a ledger", "以账簿形式留存"],
-    [". Run your cursor down the entries.", "。沿着记录，逐项查看。"],
-    ["Crimson engraving of a denim trading desk with fabric rolls, an order ledger and a brass lamp", "深红色版画风格的丹宁布料交易桌，摆放着布卷、订单账簿与黄铜台灯。"],
+    ["Apparel Export Orders", "服装外贸订单"],
+    ["During my three-month internship in apparel exports,", "在为期三个月的服装外贸实习中，"],
+    ["I helped manage orders", "我参与了订单跟进"],
+    ["from initial enquiries to after-sales support.", "，从回复询盘到协助售后服务。"],
+    ["Crimson engraving of an apparel trading desk with fabric rolls, an order ledger and a brass lamp", "深红色版画风格的服装外贸办公桌，摆放着布卷、订单账簿与黄铜台灯。"],
     ["PLATE II · THE TRADING DESK", "图版 II · 贸易工作台"],
     ["EXHIBIT 02 / BUSINESS", "展件 02 / 商业实践"],
-    ["ORDER BOOK — DENIM EXPORTS", "订单簿 — 丹宁出口"],
+    ["ORDER BOOK — APPAREL EXPORTS", "订单簿 — 服装出口"],
     ["Huizhou Century Sunshine Development Co., Ltd.", "惠州世纪阳光发展有限公司"],
     ["AUTUMN / WINTER · 2025", "2025 · 秋冬季"],
     ["KEPT BY C.J.Y. · TRADE INTERN", "记录人 C.J.Y. · 外贸实习生"],
@@ -74,7 +80,7 @@
     ["orders assisted", "协助跟进订单"],
     ["quotations & documents", "报价与文件"],
     ["DOSSIER NOTES · INTERNATIONAL BUSINESS & MARKETING", "档案注记 · 国际业务与市场营销"],
-    ["Communicated with overseas clients on denim enquiries and orders — engaged with", "与海外客户沟通丹宁产品询盘及订单，服务"],
+    ["Communicated with overseas clients on apparel enquiries and orders — engaged with", "与海外客户沟通服装询盘及订单，服务"],
     ["20+ clients", "20+ 位客户"],
     ["and assisted", "并协助完成"],
     ["30+ completed orders", "30+ 笔订单"],
@@ -84,7 +90,7 @@
     ["Followed up product quality and reported progress to clients promptly, supporting satisfaction and repeat purchases.", "跟进产品质量并及时向客户反馈进度，支持客户满意度与复购。"],
     ["Huizhou Century Sunshine Development Co., Ltd. · Sept 2025 — Dec 2025", "惠州世纪阳光发展有限公司 · 2025年9月—12月"],
 
-    ["ENQUIRIES — answered overseas denim enquiries across", "询盘 — 回复丹宁产品海外询盘，覆盖"],
+    ["ENQUIRIES — handled apparel enquiries from", "询盘 — 回复海外服装询盘，服务"],
     ["20+ CLIENTS", "20+ 位客户"],
     ["QUOTATIONS — prepared", "报价 — 编制"],
     [", compared prices", "，比较价格"],
@@ -106,8 +112,8 @@
     ["EXHIBIT 03 / FESTIVAL", "展件 03 / 音乐节"],
     ["SHOW CALL SHEET", "演出执行单"],
     ["GALAXY MUSIC FESTIVAL · FOSHAN · VENDOR ZONE", "佛山 Galaxy 音乐节 · 商户区域"],
-    ["Riyu Yiqi Cultural Media Co., Ltd. · OPERATIONS DIRECTOR", "日予一奇文化传媒有限公司 · 运营总监"],
-    ["JUL — NOV 2023", "2023年7月—11月"],
+    ["Riyu Yiqi Cultural Media Co., Ltd. · OPERATIONS DIRECTOR", "日屿怡奇文化传媒有限公司 · 运营总监"],
+    ["2023.04—2025.09", "2023.04—2025.09"],
     ["volunteers coordinated", "协调志愿者"],
     ["vendors on site", "对接商户"],
     ["2,000+ students reached", "覆盖 2,000+ 名学生"],
@@ -123,7 +129,7 @@
     ["Ran the vendor zone of the", "统筹"],
     ["Foshan Galaxy Music Festival", "佛山 Galaxy 音乐节"],
     [", coordinating 90+ volunteers and 30+ vendors.", "，协调 90+ 名志愿者及 30+ 家商户。"],
-    ["Riyu Yiqi Cultural Media Co., Ltd. · Operations Director · Jul 2023 — Nov 2023", "日予一奇文化传媒有限公司 · 运营总监 · 2023年7月—11月"],
+    ["Riyu Yiqi Cultural Media Co., Ltd. · Operations Director · 2023.04—2025.09", "日屿怡奇文化传媒有限公司 · 运营总监 · 2023.04—2025.09"],
     ["Lock the vendor zone —", "锁定商户区域 —"],
     ["30+ stallholders", "30+ 家摊商"],
     ["placed and briefed.", "完成摊位安排与工作说明。"],
@@ -137,15 +143,15 @@
     ["go live during the show.", "在活动期间上线。"],
 
     ["EXHIBIT 04 · SOCIAL ENTERPRISE", "展件 04 · 社会企业"],
-    ["Receipts from Cat Island Café", "猫岛咖啡馆的收据"],
+    ["Receipts from Cat Island Café", "猫屿茶馆的收据"],
     ["Founder of a student-run campus cat café.", "校园学生自主经营猫咖的创办者。"],
     ["Tear off the stub", "撕下收据存根"],
     ["to see what the till was really for.", "看看收银台背后的真正意义。"],
-    ["Open exhibit: Receipts from Cat Island Café", "打开展件：猫岛咖啡馆的收据"],
+    ["Open exhibit: Receipts from Cat Island Café", "打开展件：猫屿茶馆的收据"],
     ["Crimson engraving of a cat café counter at night with two cats and a hanging lamp", "深红色版画风格的猫咖柜台，夜色中有两只猫与一盏吊灯。"],
     ["PLATE IV · AFTER CLOSING TIME", "图版 IV · 打烊之后"],
     ["EXHIBIT 04 / SOCIAL ENTERPRISE", "展件 04 / 社会企业"],
-    ["CAT ISLAND CAFÉ", "猫岛咖啡"],
+    ["CAT ISLAND CAFÉ", "猫屿茶馆"],
     ["CAMPUS CREATIVE SPACE · FOUNDER", "校园创意空间 · 创办人"],
     ["REGULAR VISITORS", "常客人数"],
     ["EVENTS HOSTED", "举办活动"],
@@ -168,7 +174,7 @@
     ["; every yuan of profit goes to animal rescue and adoption projects.", "；所有利润均投入动物救助与领养项目。"],
     ["Promoted animal-welfare ideas to the student body and built a", "向学生群体推广动物福利理念，建立"],
     ["pet-friendly community", "宠物友好社群"],
-    ["Cat Island Café · Campus Creative Space · 2024 — 2026", "猫岛咖啡 · 校园创意空间 · 2024—2026"],
+    ["Cat Island Café · Campus Creative Space · 2024 — 2026", "猫屿茶馆 · 校园创意空间 · 2024—2026"],
 
     ["EXHIBIT 05 · CAMPUS LEADERSHIP", "展件 05 · 校园领导力"],
     ["Connecting Five Departments", "联结五个部门"],
@@ -309,7 +315,7 @@
     ["30+ Xiaohongshu notes", "30+ 篇小红书笔记"],
     ["go live during the show.", "在活动期间上线。"],
 
-    ["PRESIDENT", "主席"],
+    ["PRESIDENT", "会长"],
     ["COMPETITIONS", "竞赛"],
     ["FORUMS", "论坛"],
     ["PARTNERSHIPS", "合作伙伴"],
@@ -387,11 +393,80 @@
     ["Flip postcard: LAUNCH EVENT · CITYWALK", "翻转明信片：启动活动 · 城市漫步"]
   ];
 
-  const enToHans = new Map(pairs);
-  const tradChars = {
-    "鹊":"鵲","记":"記","档":"檔","动":"動","艺":"藝","术":"術","与":"與","业":"業","从":"從","创":"創","这":"這","个":"個","陈":"陳","简":"簡","体":"體","档":"檔","历":"歷","页":"頁","开":"開","关":"關","闭":"閉","启":"啟","选":"選","择":"擇","语":"語","标":"標","题":"題","图":"圖","版":"版","展":"展","资":"資","料":"料","际":"際","务":"務","实":"實","习":"習","学":"學","东":"東","广":"廣","国":"國","贸":"貿","员":"員","协":"協","调":"調","节":"節","场":"場","区":"區","门":"門","团":"團","队":"隊","导":"導","领":"領","责":"責","负":"負","为":"為","时":"時","间":"間","价":"價","单":"單","质":"質","进":"進","报":"報","购":"購","优":"優","势":"勢","设":"設","计":"計","视":"視","觉":"覺","线":"線","销":"銷","数":"數","据":"據","验":"驗","览":"覽","邮":"郵","电":"電","话":"話","写":"寫","请":"請","问":"問","关":"關","闭":"閉","联":"聯","营":"營","术":"術","画":"畫","复":"復","后":"後","发":"發","台":"臺","并":"並","么":"麼","样":"樣","乐":"樂","经":"經","识":"識","书":"書","听":"聽","说":"說","边":"邊","见":"見","对":"對","应":"應","无":"無","产":"產","续":"續","来":"來","过":"過","点":"點","总":"總","欢":"歡","项":"項","参":"參","户":"戶","话":"話","馆":"館","猫":"貓","岛":"島","养":"養","爱":"愛","组":"組","织":"織","类":"類","别":"別","条":"條","达":"達","远":"遠","级":"級","统":"統","获":"獲","奖":"獎","华":"華","湾":"灣","变":"變","张":"張","转":"轉","录":"錄","处":"處","种":"種","测":"測","带":"帶","们":"們","东":"東","张":"張","为":"為","内":"內","线":"線","认":"認","环":"環","境":"境","户":"戶","办":"辦","资":"資","划":"劃","员":"員","员":"員","据":"據","组":"組","织":"織","会":"會","务":"務","续":"續","项":"項","经":"經","历":"歷","还":"還","过":"過","让":"讓","动":"動","见":"見","问":"問","题":"題","听":"聽","笔":"筆","画":"畫","页":"頁","书":"書","数":"數","为":"為","种":"種","备":"備","对":"對","发":"發","现":"現","达":"達","环":"環","网":"網","络":"絡","闻":"聞","声":"聲","声":"聲","单":"單","当":"當","总":"總","规":"規","则":"則","报":"報","复":"復","写":"寫","专":"專","门":"門","别":"別","车":"車","乡":"鄉","亲":"親","众":"眾","区":"區","场":"場","艺":"藝","术":"術","业":"業","创":"創","运":"運","销":"銷","经":"經","资":"資","联":"聯","络":"絡","为":"為","线":"線","节":"節","东":"東","园":"園","苏":"蘇","黄":"黃","铜":"銅","灯":"燈","条":"條","页":"頁","结":"結","构":"構","头":"頭","边":"邊","声":"聲","观":"觀","众":"眾","时":"時","间":"間","线":"線","场":"場","务":"務","术":"術","数":"數","據":"據","营":"營","养":"養","续":"續","实":"實","现":"現","长":"長","书":"書","国":"國","东":"東","学":"學","儿":"兒","鸟":"鳥","鸟":"鳥","写":"寫","译":"譯","标":"標","准":"準","单":"單","独":"獨","页":"頁","对":"對","开":"開","后":"後","发":"發","为":"為","与":"與","么":"麼","样":"樣","只":"只","里":"裡","台":"臺","面":"面","干":"幹","系":"系","着":"著","着":"著","钟":"鐘","乐":"樂","头":"頭","数":"數","条":"條","项":"項","场":"場","间":"間","应":"應","书":"書","户":"戶","业":"業","动":"動","语":"語","习":"習","际":"際","画":"畫","猫":"貓","岛":"島","领":"領","导":"導","协":"協","调":"調","实":"實","践":"踐","创":"創","开":"開","发":"發","资":"資","讯":"訊","品":"品","牌":"牌","社":"社","区":"區","群":"群","体":"體","验":"驗","证":"證","书":"書","闻":"聞","录":"錄","档":"檔","案":"案"
+  pairs.push(
+    ["I founded Cat Island Café, developed around 12 drinks and built eight groups with about 600 members.","我创办了猫屿茶馆，研发约12款饮品，并运营8个社群，共约600名成员。"],
+    ["As president, I brought five departments together to run competitions and forums. I connected students with industry partners and helped them understand entrepreneurship policies.","作为会长，我协调五个部门共同筹办创新创业比赛与论坛，对接企业合作资源，并为同学提供创业政策咨询。"],
+    ["At Riyu Yiqi Cultural Media, I ran campus campaigns, produced brand content and coordinated the festival vendor area.","在日屿怡奇文化传媒担任运营总监期间，我负责校园品牌活动、小红书内容制作和佛山 Galaxy 音乐节商户区统筹。"],
+    ["National College Student Advertising Art Competition · Provincial Third Prize","全国大学生广告艺术大赛 · 省级三等奖"],
+    ["03 Visual Storytelling","03 影像叙事"],
+    ["The Super School Bully System", "《超级校霸系统》"],
+    ["Documentary · Post-production lead","纪录片 · 后期负责人"],
+    ["Narrative editing","叙事与剪辑"],
+    ["I shaped the documentary’s narrative in the edit, selecting and sequencing footage and adjusting the rhythm of each scene.","我负责梳理纪录片的叙事线索，筛选素材、安排镜头顺序，并根据情节推进调整剪辑节奏。"],
+    ["Sound, effects & subtitles","音效、特效与字幕"],
+    ["I timed sound effects to the cut, created visual effects in After Effects and synchronised subtitles with the dialogue.","我根据画面节奏制作音效，用 After Effects 完成视觉特效，并制作字幕、校对对白时间轴。"],
+    ["Project lead · Advertising design","项目负责人 · 广告设计"],
+    ["I led the creative planning, translated the campaign idea into a poster design and coordinated team assignments and deadlines.","我负责创意策划，将广告概念转化为海报的主视觉与版式，并统筹团队分工和制作进度。"],
+    ["01 About Me","01 关于我"],
+    ["02 Education","02 教育背景"],
+    ["04 Brand & Media","04 品牌与媒体"],
+    ["05 Entrepreneurship","05 创业实践"],
+    ["07 Leadership","07 组织领导"],
+    ["06 Creative Campaigns","06 创意广告"],
+    ["Creative Campaigns","创意广告"],
+    ["08 Toolkit & Awards","08 技能与奖项"],
+    ["I founded Cat Island Café, designed its brand identity and developed around 12 drinks.","我创办了猫屿茶馆，负责品牌视觉设计，研发了约12款饮品。"],
+    ["I managed the supply chain and daily operations, from sourcing ingredients to serving customers.","我负责原料采购、供应链管理和门店日常运营。"],
+    ["I ran eight community groups with about 600 members in total. One themed event drew more than 200 people.","我运营了8个社群，成员共约600人。一次主题活动吸引了超过200人参加。"],
+    ["Drinks","饮品"],
+    ["Group members","社群成员"],
+    ["Event attendance","单场参与人数"],
+    ["GROUP MEMBERS","社群成员"],
+    ["GROUPS","社群数量"],
+    ["DRINKS","研发饮品"],
+    ["EVENT ATTENDANCE","单场参与人数"],
+    ["INTERNATIONAL BUSINESS","国际商务"],
+    ["CITY & CULTURE","城市与文化"],
+    ["CORRESPONDENCE","联系我"],
+    ["BUSINESS","国际商务"],
+    ["← BACK TO THE DOSSIER", "← 返回个人档案"],
+    ["Lingnan University · Guangdong Neusoft University · 2022 — NOW", "岭南大学 · 广东东软学院 · 2022年至今"],
+    ["FRAME 04 · NOW", "镜格 04 · 现在"],
+    ["Took part in media coverage of the district’s", "参与该片区"],
+    ["Foshan Talent Service District Launch Events · JUN — NOV 2023", "佛山人才服务片区启动活动 · 2023年6月至11月"],
+    ["Talent-district launches", "人才片区启动活动"],
+    ["Youth-entrepreneur voice", "青年创业代表发言"],
+    ["at the street's opening — introducing talent-policy positioning and startup-support programmes.", "的身份在街区开幕式上发言，介绍人才政策与创业扶持计划。"]
+  );
+  const enToHans = new Map(pairs.map(([key, value]) => [key.replaceAll("&amp;", "&"), value]));
+  const tradChars = { 装:"裝",
+    爱:"愛",摆:"擺",办:"辦",帮:"幫",报:"報",贝:"貝",备:"備",笔:"筆",毕:"畢",闭:"閉",边:"邊",编:"編",
+    变:"變",标:"標",别:"別",宾:"賓",参:"參",测:"測",产:"產",厂:"廠",场:"場",车:"車",陈:"陳",衬:"襯",
+    宠:"寵",筹:"籌",处:"處",触:"觸",传:"傳",创:"創",从:"從",达:"達",带:"帶",担:"擔",单:"單",当:"當",
+    档:"檔",导:"導",岛:"島",灯:"燈",点:"點",电:"電",调:"調",钉:"釘",订:"訂",东:"東",动:"動",独:"獨",
+    读:"讀",队:"隊",对:"對",儿:"兒",发:"發",费:"費",风:"風",负:"負",复:"復",该:"該",盖:"蓋",个:"個",
+    给:"給",沟:"溝",构:"構",购:"購",顾:"顧",关:"關",观:"觀",馆:"館",广:"廣",规:"規",国:"國",过:"過",
+    还:"還",号:"號",红:"紅",户:"戶",华:"華",划:"劃",画:"畫",话:"話",欢:"歡",环:"環",黄:"黃",汇:"匯",
+    会:"會",绘:"繪",获:"獲",击:"擊",机:"機",级:"級",辑:"輯",计:"計",记:"記",纪:"紀",际:"際",继:"繼",
+    价:"價",间:"間",监:"監",检:"檢",简:"簡",见:"見",践:"踐",将:"將",讲:"講",奖:"獎",胶:"膠",较:"較",
+    节:"節",结:"結",进:"進",经:"經",竞:"競",镜:"鏡",举:"舉",据:"據",觉:"覺",开:"開",课:"課",馈:"饋",
+    来:"來",栏:"欄",览:"覽",乐:"樂",类:"類",历:"歷",连:"連",联:"聯",练:"練",链:"鏈",两:"兩",岭:"嶺",
+    领:"領",浏:"瀏",录:"錄",轮:"輪",论:"論",络:"絡",满:"滿",猫:"貓",贸:"貿",门:"門",们:"們",内:"內",
+    鸟:"鳥",宁:"寧",盘:"盤",启:"啟",铅:"鉛",亲:"親",请:"請",区:"區",确:"確",鹊:"鵲",让:"讓",认:"認",
+    软:"軟",润:"潤",赛:"賽",筛:"篩",绍:"紹",设:"設",声:"聲",师:"師",时:"時",识:"識",实:"實",势:"勢",
+    视:"視",书:"書",术:"術",数:"數",顺:"順",说:"說",硕:"碩",苏:"蘇",随:"隨",岁:"歲",锁:"鎖",台:"臺",
+    摊:"攤",坛:"壇",题:"題",体:"體",条:"條",贴:"貼",听:"聽",铜:"銅",统:"統",头:"頭",图:"圖",团:"團",
+    椭:"橢",湾:"灣",网:"網",为:"為",纹:"紋",闻:"聞",稳:"穩",问:"問",无:"無",务:"務",习:"習",细:"細",
+    现:"現",线:"線",乡:"鄉",响:"響",项:"項",销:"銷",协:"協",写:"寫",兴:"興",叙:"敘",续:"續",选:"選",
+    学:"學",询:"詢",训:"訓",讯:"訊",验:"驗",阳:"陽",养:"養",样:"樣",业:"業",页:"頁",义:"義",艺:"藝",
+    议:"議",译:"譯",银:"銀",饮:"飲",应:"應",营:"營",优:"優",邮:"郵",与:"與",屿:"嶼",语:"語",预:"預",
+    园:"園",员:"員",圆:"圓",远:"遠",约:"約",粤:"粵",运:"運",则:"則",责:"責",择:"擇",盏:"盞",张:"張",
+    长:"長",账:"賬",这:"這",镇:"鎮",证:"證",织:"織",执:"執",职:"職",纸:"紙",质:"質",钟:"鐘",种:"種",
+    众:"眾",轴:"軸",驻:"駐",专:"專",转:"轉",准:"準",资:"資",总:"總",组:"組",版:"版",展:"展",料:"料",
+    后:"後",并:"並",么:"麼",境:"境",據:"據",只:"只",里:"裡",面:"面",干:"幹",系:"系",品:"品",牌:"牌",
+    社:"社",群:"群",案:"案",研:"研",效:"效",采:"採",媒:"媒",咨:"諮"
   };
-  const toTraditional = value => value.replace(/[\u4e00-\u9fff]/g, ch => tradChars[ch] || ch);
+  const toTraditional = value => value.replace(/志愿/g, "志願").replace(/联系/g, "聯繫").replace(/制作/g, "製作").replace(/制片/g, "製片").replace(/[\u4e00-\u9fff]/g, ch => tradChars[ch] || ch);
 
   const titles = {
     "zh-Hans": "鹊影手记 · 陈靖怡 — 交互式个人档案",
@@ -402,7 +477,7 @@
   const textState = new WeakMap();
   const attrState = new WeakMap();
   const watchedAttrs = ["aria-label", "title", "alt"];
-  let locale = "zh-Hans";
+  let locale = "en";
 
   function localized(source) {
     if (locale === "en") return source;
@@ -420,10 +495,11 @@
       textState.set(node, state);
     }
     const raw = state.source;
+    if (!raw.trim()) return;
     const leading = (raw.match(/^\s*/) || [""])[0];
     const trailing = (raw.match(/\s*$/) || [""])[0];
     const core = raw.slice(leading.length, raw.length - trailing.length);
-    const key = core.replace(/\s+/g, " ").trim().replace(/&/g, "&amp;");
+    const key = core.replace(/\s+/g, " ").trim();
     const next = leading + localized(key) + trailing;
     if (node.nodeValue !== next) {
       state.last = next;
@@ -484,7 +560,7 @@
   if (select) select.addEventListener("change", () => setLanguage(select.value));
   let saved = "";
   try { saved = localStorage.getItem("magpie-papers.language") || ""; } catch (_) {}
-  const initial = valid.includes(saved) ? saved : "zh-Hans";
+  const initial = valid.includes(saved) ? saved : "en";
   setLanguage(initial, false);
 
   const observer = new MutationObserver(records => {

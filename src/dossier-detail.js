@@ -55,9 +55,9 @@
         <div class="receipt">
           <header class="rc-head"><b>CAT ISLAND CAFÉ</b><span>CAMPUS CREATIVE SPACE · FOUNDER</span><span class="rc-dash">* * * *</span></header>
           <div class="rc-lines">
-            <p><span>REGULAR VISITORS</span><i></i><b>600+</b></p>
-            <p><span>EVENTS HOSTED</span><i></i><b>8+</b></p>
-            <p><span>MONTHLY REVENUE</span><i></i><b>STABLE</b></p>
+            <p><span>GROUP MEMBERS</span><i></i><b>≈600</b></p>
+            <p><span>GROUPS</span><i></i><b>8</b></p>
+            <p><span>DRINKS</span><i></i><b>≈12</b></p>
           </div>
           <p class="rc-secret">PROFIT TO ANIMAL RESCUE ..... 100%</p>
           <div class="tear-line" id="dlTear"><span>— — — PULL TO TEAR — — —</span></div>
