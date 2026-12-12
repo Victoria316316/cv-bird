@@ -42,7 +42,8 @@
         ["FRAME 01 · 2022", "Enrolled", "Guangdong Neusoft University — BFA in Animation."],
         ["FRAME 02 · COURSEWORK", "Digital Film & Post-Production", "95 / 100"],
         ["FRAME 03 · COURSEWORK", "Original Animation Design", "91 / 100"],
-        ["FRAME 04 · NOW", "Lingnan University", "MSc in Arts Technology & Business, in progress."]
+        ["FRAME 04 · 2026", "Graduated", "BFA in Animation completed in June 2026."],
+        ["FRAME 05 · NOW", "Lingnan University", "MSc in Arts Technology & Business, in progress."]
       ];
       return `<div class="filmstrip-viewport" id="dlStripView"><div class="filmstrip" id="dlStripTrack">` +
         frames.map((f, i) => `<article class="frame${i === 0 ? " frame-first" : ""}">
@@ -55,11 +56,11 @@
         <div class="receipt">
           <header class="rc-head"><b>CAT ISLAND CAFÉ</b><span>CAMPUS CREATIVE SPACE · FOUNDER</span><span class="rc-dash">* * * *</span></header>
           <div class="rc-lines">
-            <p><span>REGULAR VISITORS</span><i></i><b>600+</b></p>
-            <p><span>EVENTS HOSTED</span><i></i><b>8+</b></p>
-            <p><span>MONTHLY REVENUE</span><i></i><b>STABLE</b></p>
+            <p><span>COMMUNITY MEMBERS</span><i></i><b>600+</b></p>
+            <p><span>THEMED EVENTS</span><i></i><b>8+</b></p>
+            <p><span>SIGNATURE DRINKS</span><i></i><b>12</b></p>
           </div>
-          <p class="rc-secret">PROFIT TO ANIMAL RESCUE ..... 100%</p>
+          <p class="rc-secret">ALL PROFITS TO ANIMAL RESCUE ..... 100%</p>
           <div class="tear-line" id="dlTear"><span>— — — PULL TO TEAR — — —</span></div>
         </div>
         <div class="receipt-stub">
@@ -86,10 +87,24 @@
           </div>
         </div>`).join("") + `</div>`;
     }
+    if (kind === "creative") {
+      const projects = [
+        ["2025 · DOCUMENTARY", "Super School Leader System", "POST-PRODUCTION LEAD", "Final edit, sound design, narrative restructuring, visual effects and subtitles."],
+        ["2024 · ADVERTISING", "National College Advertising Art Competition", "PROJECT LEAD · PROVINCIAL THIRD PRIZE", "Campaign concept, copywriting, poster design, proposal and final submission."],
+        ["2023 · CAMPUS EVENT", "Campus Welcome Carnival", "PLANNING TEAM", "Eight clubs coordinated, 88 club displays organised and a stamp-collection reward mechanic designed."]
+      ];
+      return '<div class="project-demo-grid">' + projects.map((p, i) => `
+        <article class="project-demo-card">
+          <span class="project-demo-no">0${i + 1} / ${p[0]}</span>
+          <h4>${p[1]}</h4>
+          <p class="project-demo-role">${p[2]}</p>
+          <p>${p[3]}</p>
+        </article>`).join("") + '</div>';
+    }
     return "";
   };
 
-  const demoLabel = { film: "DRAG THE FILM STRIP", receipt: "TEAR THE RECEIPT", postcard: "TURN THE POSTCARDS" };
+  const demoLabel = { film: "DRAG THE FILM STRIP", receipt: "TEAR THE RECEIPT", postcard: "TURN THE POSTCARDS", creative: "PROJECT INDEX" };
 
   /* ---------------- build one detail page ---------------- */
 
