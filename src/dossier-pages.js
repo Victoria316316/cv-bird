@@ -1,42 +1,26 @@
 /* ============================================================
-   THE MAGPIE PAPERS · Exhibit detail pages (3-page pilot)
+   THE MAGPIE PAPERS · Exhibit detail pages
    ------------------------------------------------------------
-   EDIT THIS FILE IN VS CODE to change any detail-page text.
+   EDIT THIS FILE IN VS CODE to change the long-form exhibit text.
    No build step, no framework. Plain JavaScript object.
-
-   Each key = a page, reachable at  #/exhibit/<key>
-     plate      : filename inside assets/ (full-bleed crimson plate)
-     caption    : small typewriter caption under the illustration
-     eyebrow    : chapter label
-     title      : big headline (plain text, keep it short)
-     subtitle   : one italic line
-     org, date  : footer of the record
-     notes      : full resume bullets (HTML allowed: <b>, <i>, <em>)
-     facts      : big numbers, { n, l }
-     demo       : one of 'film' | 'receipt' | 'postcard'
-
-   To add a 4th page later: copy one block, give it a new key,
-   and add the same key to EXHIBIT_ORDER below.
    ============================================================ */
 
-window.EXHIBIT_ORDER = ['film', 'receipt', 'postcard'];
+window.EXHIBIT_ORDER = ['film', 'receipt', 'postcard', 'creative'];
 
 window.DOSSIER_PAGES = {
-
-  /* 01 ------------------------------------------------------ */
   film: {
-    plate: 'bg-storyboard.jpg',
-    caption: 'PLATE I — THE STORYBOARD DESK',
+    plate: 'plate-film.png',
+    caption: 'PLATE I — THE PROJECTION ROOM',
     eyebrow: 'EXHIBIT 01 · EDUCATION',
     title: 'The Film-School Years',
-    subtitle: 'Four years of drawing, editing and storytelling — and a master’s still in progress.',
+    subtitle: 'Four years of animation training, now carried into an MSc at the intersection of art, technology and business.',
     org: 'Lingnan University · Guangdong Neusoft University',
     date: '2022 — NOW',
     notes: [
-      '<b>Lingnan University</b> — MSc in Arts Technology &amp; Business, <i>in progress</i>.',
-      '<b>Guangdong Neusoft University</b> — BFA in Animation, Sept 2022 – Jun 2026.',
-      'Digital Film &amp; Post-Production — <b>95 / 100</b>.',
-      'Original Animation Design — <b>91 / 100</b>.'
+      'Lingnan University — MSc in Arts Technology & Business, in progress.',
+      'Guangdong Neusoft University — BFA in Animation, completed June 2026.',
+      'Digital Film & Post-Production — 95 / 100; Original Animation Design — 91 / 100.',
+      'Short Video Operation — 88 / 100; Commercial Comic Creation — 87 / 100; 3D Modelling & Rendering — 89 / 100.'
     ],
     facts: [
       { n: '95 / 100', l: 'Digital film & post-production' },
@@ -46,41 +30,40 @@ window.DOSSIER_PAGES = {
     demo: 'film'
   },
 
-  /* 04 ------------------------------------------------------ */
   receipt: {
-    plate: 'bg-catcafe.jpg',
+    plate: 'plate-catcafe.png',
     caption: 'PLATE IV — AFTER CLOSING TIME',
     eyebrow: 'EXHIBIT 04 · SOCIAL ENTERPRISE',
     title: 'Receipts from Cat Island Café',
-    subtitle: 'A student-run café where every yuan of profit leaves the till for animal rescue.',
-    org: 'Cat Island Café · Campus Creative Space',
-    date: '2024 — 2026',
+    subtitle: 'A campus venture built around cats, tea, light meals and a community that gives back.',
+    org: 'Cat Island Café / MaoYu · Campus Creative Space',
+    date: 'FOUNDED 2024',
     notes: [
-      'Founded and operated a student-run campus cat café, drawing <b>600+ regular visitors</b> and stable monthly revenue.',
-      'Managed daily operations and organised <b>8+ events</b>; every yuan of profit goes to animal rescue and adoption projects.',
-      'Promoted animal-welfare ideas to the student body and built a <b>pet-friendly community</b>.'
+      'Founded the campus’s first cat-companionship, tea and light-meal concept space; developed around 12 signature drinks.',
+      'Created the MaoYu brand IP and visual materials; themed events drew 200+ participants each.',
+      'Built 8 student communities with around 600 members while managing staffing, suppliers, daily operations and food-safety routines.',
+      'All profits were directed to animal rescue and adoption programmes.'
     ],
     facts: [
-      { n: '600+', l: 'Regular visitors' },
-      { n: '8+', l: 'Events hosted' },
-      { n: '100%', l: 'Profit to rescue' }
+      { n: '600+', l: 'Community members' },
+      { n: '12', l: 'Signature drinks' },
+      { n: '100%', l: 'Profit to animal rescue' }
     ],
     demo: 'receipt'
   },
 
-  /* 07 ------------------------------------------------------ */
   postcard: {
-    plate: 'bg-arcade.jpg',
-    caption: 'PLATE VII — THE ARCADE AT DUSK',
+    plate: 'plate-city.png',
+    caption: 'PLATE VII — THE STREET AT DUSK',
     eyebrow: 'EXHIBIT 07 · CITY & CULTURE',
     title: 'A Map of Foshan',
     subtitle: 'Two talent-district launches, a CityWalk campaign, and a city worth writing home about.',
     org: 'Foshan Talent Service District Launch Events',
     date: 'JUN — NOV 2023',
     notes: [
-      'Attended the <b>Zhongxin Community Talent Service Street</b> and <b>Meitao Bay Talent District</b> launch events as a youth-entrepreneur representative.',
+      'Attended the Zhongxin Community Talent Service Street and Meitao Bay Talent District launch events as a youth-entrepreneur representative.',
       'Introduced talent-policy positioning and startup-support programmes to young audiences.',
-      'Took part in media coverage of the district’s <b>CityWalk</b> promotion campaigns.'
+      'Took part in media coverage of the district’s CityWalk promotion campaigns.'
     ],
     facts: [
       { n: '2', l: 'Talent-district launches' },
@@ -88,5 +71,27 @@ window.DOSSIER_PAGES = {
       { n: 'CITYWALK', l: 'Media coverage' }
     ],
     demo: 'postcard'
+  },
+
+  creative: {
+    plate: 'plate-tools.png',
+    caption: 'PLATE X — THE WORKBENCH',
+    eyebrow: 'EXHIBIT 10 · SELECTED CREATIVE WORK',
+    title: 'Stories Made Visible',
+    subtitle: 'A selection of projects across documentary post-production, advertising concepts and campus storytelling.',
+    org: 'Selected Creative Projects · Chen Jingyi',
+    date: '2023 — 2025',
+    notes: [
+      'Super School Leader System documentary (May–June 2025) — post-production lead; completed the final edit, sound design, narrative restructuring, title sequence, visual effects and subtitles.',
+      'National College Advertising Art Competition (April–June 2024) — project lead; coordinated concept development, copywriting, poster design, campaign proposal and final submission. Awarded Provincial Third Prize in September 2024.',
+      'Campus Welcome Carnival (September–October 2023) — planning team member; coordinated with 8 clubs, organised display materials from 88 clubs and designed a stamp-collection reward mechanic. The official article passed 2,000 reads.',
+      'Community film production (May–August 2023) — assistant director on 12 promotional videos for Nanhai District community volunteer teams; also contributed to hospital summer-camp documentary coverage and appeared on camera for the Meitao Bay–Zhongxin Community project.'
+    ],
+    facts: [
+      { n: '12', l: 'Community promotional videos' },
+      { n: '2,000+', l: 'Carnival article reads' },
+      { n: '3RD', l: 'Provincial competition prize' }
+    ],
+    demo: 'creative'
   }
 };
