@@ -423,7 +423,7 @@
     const leading = (raw.match(/^\\s*/) || [""])[0];
     const trailing = (raw.match(/\\s*$/) || [""])[0];
     const core = raw.slice(leading.length, raw.length - trailing.length);
-    const key = core.replace(/\\s+/g, " ").trim();
+    const key = core.replace(/\\s+/g, " ").trim().replace(/&/g, "&amp;");
     const next = leading + localized(key) + trailing;
     if (node.nodeValue !== next) {
       state.last = next;
