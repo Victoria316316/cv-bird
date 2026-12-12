@@ -45,8 +45,8 @@ window.DOSSIER_PAGES = {
       'All profits were directed to animal rescue and adoption programmes.'
     ],
     facts: [
-      { n: '600+', l: 'Community members' },
-      { n: '12', l: 'Signature drinks' },
+      { n: '~600', l: 'Community members' },
+      { n: '~12', l: 'Signature drinks' },
       { n: '100%', l: 'Profit to animal rescue' }
     ],
     demo: 'receipt'
