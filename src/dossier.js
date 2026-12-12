@@ -12,7 +12,7 @@ const FRAMES = [
   { k: "FRAME 01 · 2022", t: "Enrolled", p: "Guangdong Neusoft University — BFA in Animation.", first: true },
   { k: "FRAME 02 · COURSEWORK", t: "Digital Film &amp; Post-Production", score: "95 / 100" },
   { k: "FRAME 03 · COURSEWORK", t: "Original Animation Design", score: "91 / 100" },
-  { k: "FRAME 04 · 2026", t: "Graduation", p: "Expected June 2026 — four years of drawing, editing and storytelling." },
+  { k: "FRAME 04 · 2026", t: "Graduated", p: "BFA in Animation completed in June 2026." },
   { k: "FRAME 05 · NOW", t: "Lingnan University", p: "MSc in Arts Technology &amp; Business, in progress." }
 ];
 
@@ -60,7 +60,9 @@ const TOOLS = [
   { m: "Ai", n: "Illustrator", p: "VECTOR ILLUSTRATION" },
   { m: "Ae", n: "After Effects", p: "MOTION &amp; COMPOSITING" },
   { m: "Pc", n: "Procreate", p: "SKETCH &amp; PAINT" },
-  { m: "Cc", n: "CapCut", p: "FAST EDITING" }
+  { m: "Cc", n: "CapCut", p: "VIDEO EDITING" },
+  { m: "Xm", n: "Xiumi", p: "WECHAT LAYOUT" },
+  { m: "135", n: "135 Editor", p: "EDITORIAL FORMATTING" }
 ];
 
 /* ================= build: film strip ================= */
