@@ -734,20 +734,40 @@ body::-webkit-scrollbar-thumb{background:var(--red);border:2px solid var(--paper
 }
 
 
-/* ---------- trilingual interface ---------- */
-.lang-select{
-  appearance:none;-webkit-appearance:none;min-width:112px;max-width:132px;
-  padding:8px 28px 8px 13px;cursor:pointer;letter-spacing:.04em;
-  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
-  background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;
-  background-size:5px 5px;background-repeat:no-repeat;
+/* ---------- trilingual typography & archival language control ---------- */
+.language-control{
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  padding-left:14px;border-left:1px solid rgba(185,138,47,.62);
 }
-.lang-select option{color:#221b18;background:#f3ecdd;font-family:Arial,"Microsoft YaHei",sans-serif}
+.language-label{
+  color:rgba(185,138,47,.9);font-family:var(--mono);
+  font-size:8px;line-height:1;letter-spacing:.2em;
+}
+.lang-select{
+  appearance:none;-webkit-appearance:none;
+  display:block;min-width:112px;max-width:132px;margin:0;
+  padding:4px 22px 5px 0;
+  color:var(--cream);background-color:transparent;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23b98a2f' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 3px center;background-size:10px 6px;
+  border:0;border-bottom:1px solid rgba(243,236,221,.34);border-radius:0;
+  box-shadow:none;outline:none;cursor:pointer;
+  font-family:var(--serif);font-size:13px;font-weight:500;letter-spacing:.06em;
+  transition:color .3s ease,border-color .3s ease;
+}
+.lang-select:hover{color:#fff;border-bottom-color:var(--gold)}
+.lang-select:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.lang-select option{color:var(--ink);background:var(--paper);font-family:"Noto Serif SC","Noto Serif TC",serif}
+
 body[data-locale="zh-Hans"]{
-  font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun","Microsoft YaHei",serif;
+  --serif:"Palatino Linotype","Book Antiqua","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --mono:"Courier New","Noto Sans SC","Microsoft YaHei",monospace;
+  font-family:var(--serif);
 }
 body[data-locale="zh-Hant"]{
-  font-family:"Noto Serif CJK TC","Source Han Serif TC","Songti TC","PMingLiU","Microsoft JhengHei",serif;
+  --serif:"Palatino Linotype","Book Antiqua","Noto Serif TC","Songti TC","STSong","PMingLiU",serif;
+  --mono:"Courier New","Noto Sans TC","Microsoft JhengHei",monospace;
+  font-family:var(--serif);
 }
 body[data-locale^="zh"] .topbar-note,
 body[data-locale^="zh"] .kicker,
@@ -773,34 +793,14 @@ body[data-locale^="zh"] .dl-bar-mark,
 body[data-locale^="zh"] .dl-kicker,
 body[data-locale^="zh"] .dl-demo-label,
 body[data-locale^="zh"] .dl-caption{
-  font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-family:"Courier New","Noto Sans SC","Noto Sans TC","Microsoft YaHei",sans-serif;
   letter-spacing:.06em;
 }
-body[data-locale="zh-Hant"] .topbar-note,
-body[data-locale="zh-Hant"] .kicker,
-body[data-locale="zh-Hant"] .dossier-kicker,
-body[data-locale="zh-Hant"] .dossier-meta,
-body[data-locale="zh-Hant"] .plate-cap,
-body[data-locale="zh-Hant"] .plate-tag,
-body[data-locale="zh-Hant"] .plate-open,
-body[data-locale="zh-Hant"] .ledger-head,
-body[data-locale="zh-Hant"] .ledger-foot,
-body[data-locale="zh-Hant"] .sheet-head,
-body[data-locale="zh-Hant"] .sheet-foot,
-body[data-locale="zh-Hant"] .net-panel-title,
-body[data-locale="zh-Hant"] .net-panel-tag,
-body[data-locale="zh-Hant"] .poster-kicker,
-body[data-locale="zh-Hant"] .tool p,
-body[data-locale="zh-Hant"] .lang-line p,
-body[data-locale="zh-Hant"] .letter-kicker,
-body[data-locale="zh-Hant"] .env-hint,
-body[data-locale="zh-Hant"] .colophon,
-body[data-locale="zh-Hant"] .dl-bar button,
-body[data-locale="zh-Hant"] .dl-bar-mark,
-body[data-locale="zh-Hant"] .dl-kicker,
-body[data-locale="zh-Hant"] .dl-demo-label,
-body[data-locale="zh-Hant"] .dl-caption{
-  font-family:"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+body[data-locale="zh-Hans"] .lang-select option{
+  font-family:"Noto Serif SC","Songti SC",serif;
+}
+body[data-locale="zh-Hant"] .lang-select option{
+  font-family:"Noto Serif TC","Songti TC",serif;
 }
 body[data-locale^="zh"] .cover-title{letter-spacing:.04em}
 body[data-locale^="zh"] .dl-title{letter-spacing:0;line-height:1.2}
@@ -811,6 +811,8 @@ body[data-locale^="zh"] .dl-title{letter-spacing:0;line-height:1.2}
   .brand b{font-size:11px;letter-spacing:.12em}
   .topbar-nav{gap:6px}
   .chip{padding:7px 9px;font-size:9px;letter-spacing:.04em}
-  .lang-select{min-width:94px;max-width:104px;padding-left:9px;padding-right:23px}
+  .language-control{padding-left:9px;gap:2px}
+  .language-label{font-size:7px;letter-spacing:.12em}
+  .lang-select{min-width:88px;max-width:102px;padding:3px 18px 4px 0;font-size:12px}
   #soundLabel{letter-spacing:.04em}
 }
